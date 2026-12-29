@@ -11,8 +11,7 @@ export default function Projects() {
           <h1>Projects</h1>
         </div>
         <p>
-          Product work and security resources built to solve a real need, explain
-          a difficult process, or make the next investigation faster.
+          I showcase my projects and contributions to the open-source community, highlighting my skills in software development, cybersecurity, and problem-solving. These projects demonstrate my ability to design, implement, and maintain complex systems while adhering to best practices and industry standards.
         </p>
       </header>
 

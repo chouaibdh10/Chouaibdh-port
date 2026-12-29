@@ -76,8 +76,7 @@ export default function Home() {
             <p className="eyebrow">Selected investigations</p>
             <h2>Featured CTF writeups</h2>
             <p>
-              Evidence-first walkthroughs with the commands, reasoning, and artifacts
-              that made the difference.
+              I document my CTF writeups and security research findings to share knowledge and insights with the cybersecurity community. These writeups cover a range of topics, including web application security, reverse engineering, cryptography, and more.
             </p>
           </div>
           <Link to="/ctf" className="text-link">View all challenges <FiArrowRight /></Link>

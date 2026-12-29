@@ -11,8 +11,7 @@ export default function Blog() {
           <h1>Blog</h1>
         </div>
         <p>
-          Longer-form notes on security workflows, tools, and the habits that turn
-          raw technical evidence into useful conclusions.
+          I write about my experiments, findings, and thoughts on software development, programming languages, and technology in general. I also share tutorials and guides to help others learn and grow in their careers.
         </p>
       </header>
 
