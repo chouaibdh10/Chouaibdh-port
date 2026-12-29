@@ -1,5 +1,18 @@
 const projects = [
   {
+    id: 'sentinellite',
+    title: 'SentinelLite',
+    eyebrow: 'Mini SIEM ? Team 404',
+    description:
+      'A lightweight SIEM that collects and normalizes host logs, detects suspicious activity, correlates alerts into incidents, and presents triage in a local SOC dashboard.',
+    impact: '12 configurable detection rules with MITRE ATT&CK mapping',
+    stack: ['Python', 'Flask', 'FastAPI', 'SQLite', 'Docker'],
+    githubUrl: 'https://github.com/Conduite-Projets-2026/404',
+    accent: 'slate',
+    artLabel: 'SIEM',
+    featured: true,
+  },
+  {
     id: 'dz-fellah',
     title: 'DZ-Fellah',
     eyebrow: 'Agritech platform',

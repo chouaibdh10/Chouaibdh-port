@@ -194,6 +194,72 @@ const importedWriteups = [
 
 const originalPosts = [
   {
+    id: 'csaw-mena-2026-first-place-cascroot',
+    title: '1st Place (Remote) ? CSAW MENA CTF 2026',
+    date: '2026-12-01',
+    description:
+      'Our team CascRoot secured first place in the remote category of CSAW MENA CTF 2026, hosted by NYU Abu Dhabi.',
+    tags: ['CSAW MENA', 'CTF', 'CascRoot', 'Achievement'],
+    category: 'Achievement',
+    type: 'blog',
+    featured: true,
+    content: `## First place with CascRoot
+
+I?m proud to share that my team [CascRoot](https://www.linkedin.com/company/casc-root/) and I secured **1st place in the remote category of CSAW MENA CTF 2026**, hosted by NYU Abu Dhabi.
+
+We had planned to travel to Abu Dhabi and compete in person, but visa issues kept us from making the trip. We competed remotely instead and gave it our best. Taking first place together made the result especially meaningful.
+
+A huge thank you to my teammates [Rayane Boucheraine](https://www.linkedin.com/in/rayane-boucheraine/), [Mohamed Anis KOUA](https://www.linkedin.com/in/kouamohamedanis/), and [AYOUB TOUATI](https://www.linkedin.com/in/ayoub-touati-916578267/) for their dedication and teamwork.
+
+Special thanks to **CSAW MENA, NYU Abu Dhabi, and the Center for Cyber Security** for organizing the competition and giving us this opportunity.`,
+  },
+  {
+    id: 'bdl-banque-cybersecurity-internship-2026',
+    title: 'Cybersecurity Internship at BDL Banque',
+    date: '2026-08-13',
+    description:
+      'Designing and lab validating a phishing incident response playbook with Wazuh, pfSense, and Suricata during my internship at BDL Banque.',
+    tags: ['Internship', 'BDL Banque', 'SOC', 'Wazuh', 'Incident Response', 'Phishing'],
+    category: 'Experience',
+    type: 'blog',
+    content: `## Internship overview
+
+From **July 14 to August 13, 2026**, I completed a cybersecurity internship at **BDL Banque** with the Information Systems Directorate, in the information systems security service.
+
+My assignment was to design a practical **phishing incident response playbook** and validate its workflow in a SOC lab. The work focused on helping analysts respond consistently, preserve useful evidence, and determine what happened after a suspicious email was reported.
+
+## SOC lab and workflow
+
+The lab brought together **Wazuh** for SIEM/XDR monitoring, **pfSense** for firewall logs, **Suricata** for IDS/IPS alerts, and a Windows endpoint with Wazuh agent telemetry. I used the sources to build an investigation timeline around the reported email and any user interaction.
+
+The playbook covers email triage, checking whether a user clicked a link or opened an attachment, endpoint and network investigation, severity assignment, containment, eradication, recovery, and incident closure. It includes practical Wazuh queries and Windows and Microsoft Defender event references, with decisions guided by the evidence available.
+
+## Validation and takeaways
+
+I exercised the workflow against simulated scenarios involving a suspicious link, credential entry, and an opened attachment. This helped connect endpoint events with firewall and IDS context and clarify which response actions fit each case.
+
+The internship strengthened my skills in threat hunting, Windows event analysis, phishing investigation, incident documentation, and SOC response planning. It also reinforced the importance of adapting searches to the telemetry actually collected and preserving evidence before remediation.
+
+Thanks to my BDL supervisor **M. Dadou Mohamed**, my ESTIN academic supervisor **Dr. Amara Karima**, and the BDL IT and security team for their guidance and support.`,
+  },
+  {
+    id: 'kiln-shadow-gica-hackathon-concept',
+    title: 'KILN-SHADOW — GICA Kiln Intelligence Concept',
+    date: '2026-12-29',
+    description:
+      'A hackathon concept for an advisory kiln intelligence dashboard, designed around simulated GICA production-line data and process monitoring.',
+    tags: ['Hackathon', 'GICA', 'Industrial UI', 'Dashboard'],
+    category: 'Project Notes',
+    type: 'blog',
+    content: `## The concept
+
+KILN-SHADOW is a dashboard concept for viewing cement-kiln production stages, sensor readings, and operational notifications in one interface. The prototype uses simulated values and is advisory only.
+
+It explores how a focused operations view could make process zones and key signals easier to scan. It does not connect to plant systems or provide operational control.
+
+[Open the interactive KILN-SHADOW concept](/kiln-shadow.html)`,
+  },
+  {
     id: 'dfir-pcap-analysis-workflow',
     title: 'A Practical DFIR PCAP Analysis Workflow',
     date: '2026-04-20',

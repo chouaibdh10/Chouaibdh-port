@@ -6,7 +6,7 @@ import PostCard from '../components/PostCard';
 
 export default function Home() {
   const featuredWriteups = ctfWriteups.filter((post) => post.featured).slice(0, 3);
-  const featuredProject = projects[0];
+  const featuredProject = projects.find((project) => project.id === 'sentinellite');
 
   return (
     <div className="home-page fade-in">
@@ -16,17 +16,9 @@ export default function Home() {
             <span />
             Open to cybersecurity opportunities
           </div>
-          <p className="eyebrow">Cybersecurity · CTF </p>
-          <h1>
-            I investigate systems,
-            <span> break challenges,</span>
-            and document the path back.
-          </h1>
-          <p className="hero-lead">
-            I’m Ahmed Chouaib Boudouh, an ESTIN student turning packet captures,
-            memory images, cryptographic puzzles, and product ideas into clear,
-            reproducible work.
-          </p>
+          <p className="eyebrow">Cybersecurity · CTF</p>
+          <h1>Cybersecurity <span>Engineer</span></h1>
+          <p className="hero-lead">Ahmed Chouaib Boudouh · ESTIN</p>
           <div className="hero-actions">
             <Link to="/ctf" className="button button-primary">
               Explore writeups <FiArrowRight />
@@ -45,6 +37,11 @@ export default function Home() {
           <div className="portrait-frame">
             <img src="/DSC_0346.jpg" alt="Boudouh Ahmed Chouaib" />
           </div>
+          <div className="hero-stamp">
+            <span>AHMED CHOUIAB BOUDOUH</span>
+            <strong>CYBER<br />SECURITY</strong>
+            <small>ESTIN · ALGERIA</small>
+          </div>
           <div className="terminal-card">
             <div className="terminal-dots"><span /><span /><span /></div>
             <div className="terminal-body">
@@ -57,7 +54,7 @@ export default function Home() {
                 <span className="terminal-prompt">$</span>
                 <span>focus --current</span>
               </div>
-              <div className="terminal-output">DFIR / CTF</div>
+              <div className="terminal-output">CYBERSECURITY</div>
             </div>
           </div>
         </div>
@@ -96,34 +93,35 @@ export default function Home() {
 
       <section className="section-block project-spotlight">
         <div className="project-copy">
-          <p className="eyebrow">{featuredProject.eyebrow}</p>
+          <p className="eyebrow">Featured project · {featuredProject.eyebrow}</p>
           <h2>{featuredProject.title}</h2>
           <p>{featuredProject.description}</p>
           <ul>
-            <li><FiCheckCircle /> Built around a real Algerian use case</li>
-            <li><FiCheckCircle /> Responsive React interface</li>
-            <li><FiCheckCircle /> Clear path from discovery to delivery</li>
+            <li><FiCheckCircle /> Log collection and normalization</li>
+            <li><FiCheckCircle /> Rule-based detection and correlation</li>
+            <li><FiCheckCircle /> Local SOC triage dashboard</li>
           </ul>
           <div className="hero-actions">
             <a
               className="button button-primary"
-              href={featuredProject.liveUrl}
+              href={featuredProject.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
-              Open live project <FiArrowRight />
+              View on GitHub <FiArrowRight />
             </a>
             <Link className="button button-secondary" to="/projects">Project details</Link>
           </div>
         </div>
         <div className="project-window">
           <div className="window-bar">
-            <span /><span /><span /><small>dz-fellah.vercel.app</small>
+            <span /><span /><span /><small>sentinellite · local SOC</small>
           </div>
-          <div className="window-content">
-            <span className="window-badge">DZ</span>
-            <h3>From local farms<br />to local tables.</h3>
-            <div className="window-cards"><span /><span /><span /></div>
+          <div className="window-content siem-preview">
+            <div className="siem-preview-head"><span className="window-badge">SL</span><span>SECURITY OPERATIONS CENTER<br /><strong>SentinelLite</strong></span></div>
+            <div className="siem-preview-status"><span /> Monitoring active <span>12 detection rules</span></div>
+            <div className="siem-preview-panels"><div><small>EVENTS INGESTED</small><strong>1,284</strong></div><div><small>OPEN ALERTS</small><strong>08</strong></div><div><small>INCIDENTS</small><strong>03</strong></div></div>
+            <div className="siem-preview-bars"><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /></div>
           </div>
         </div>
       </section>
@@ -140,12 +138,8 @@ export default function Home() {
       </section>
 
       <section className="home-cta">
-        <p className="eyebrow">Let’s build or investigate</p>
-        <h2>Good work starts with a precise question.</h2>
-        <p>
-          I’m interested in DFIR, blue-team research, security engineering, and
-          thoughtful web products.
-        </p>
+        <p className="eyebrow">Cybersecurity · CTF</p>
+        <h2>Open to cybersecurity opportunities.</h2>
         <a
           className="button button-primary"
           href="https://www.linkedin.com/in/ahmed-chouaib-boudouh-34a3a52bb/"

@@ -1,0 +1,3164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KILN-SHADOW · Line 01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   01. DESIGN TOKENS — Swiss / Neo-Brutalist Technical Editorial System
+   ========================================================================== */
+:root {
+  --bg: #F4F3EF;
+  --surface: #FFFFFF;
+  --surface-tint: #F9F8F5;
+  --ink: #141414;
+  --ink-muted: #555550;
+  --divider: #DFDDD6;
+
+  /* 02. Exact Color Swatches */
+  --blue: #0062D1;
+  --blue-hover: #0050AD;
+  --red: #E6242F;
+  --red-hover: #C81B25;
+  --yellow: #FFD21F;
+  --green: #15803D;
+  --gica-navy: #073A5B;
+
+  /* 05. Radius Scale */
+  --r-0: 0px;
+  --r-4: 4px;
+  --r-6: 6px;
+  --r-8: 8px;
+  --r-pill: 999px;
+
+  /* Typography */
+  --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+button, input, select {
+  font-family: var(--font-sans);
+  color: inherit;
+}
+
+h1, h2, h3, h4 {
+  margin-top: 0;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin-top: 0;
+}
+
+small, .muted {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* ==========================================================================
+   10. NAVIGATION — Floating Dark Pill Navbar with White End Caps
+   ========================================================================== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: transparent;
+  border-bottom: none;
+  padding: 16px clamp(16px, 3vw, 36px) 8px;
+  pointer-events: none;
+}
+
+.topbar-inner {
+  pointer-events: auto;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  background: #141414;
+  border-radius: 999px;
+  padding: 6px;
+  box-shadow: 0 12px 30px rgba(20, 20, 20, 0.18), 0 3px 8px rgba(20, 20, 20, 0.10);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(10px, 2vw, 24px);
+  min-height: 54px;
+}
+
+.brand-btn {
+  background: #FFFFFF;
+  color: #141414;
+  border: 0;
+  border-radius: 999px;
+  height: 42px;
+  padding: 0 14px 0 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  text-align: left;
+  flex-shrink: 0;
+  transition: background 0.14s ease, transform 0.12s ease;
+}
+
+.brand-btn:hover {
+  background: #F4F3EF;
+}
+
+.brand-btn:active {
+  transform: translateY(0.5px);
+}
+
+/* Official GICA Inline SVG Lockup in Navbar */
+.gica-logo-svg {
+  height: 26px;
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Crisp Architectural Divider between GICA Logo and KILN-SHADOW Wordmark */
+.brand-sep {
+  width: 1.5px;
+  height: 20px;
+  background: rgba(20, 20, 20, 0.25);
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #141414;
+  white-space: nowrap;
+}
+
+.nav-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0 4px;
+}
+
+.nav-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.14s ease, background 0.14s ease;
+}
+
+.nav-tab:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.nav-tab.active {
+  color: #FFFFFF;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+#bell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #141414;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.14s ease, transform 0.12s ease;
+}
+
+#bell:hover {
+  background: #F4F3EF;
+}
+
+#bell:active {
+  transform: translateY(0.5px);
+}
+
+.alert-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--r-pill);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: #141414;
+}
+
+.alert-count.has-unread {
+  background: var(--red);
+}
+
+/* ==========================================================================
+   MAIN CONTAINER & PAGE HEADER BAND
+   ========================================================================== */
+main {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 24px clamp(16px, 3vw, 36px) 56px;
+}
+
+.page-band {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.page-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.page-band h1 {
+  margin: 0;
+  font-size: clamp(22px, 2.6vw, 32px);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+/* ==========================================================================
+   08. BUTTONS — Strict Primary vs Secondary Hierarchy (6px Radius)
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: var(--r-6);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.1s ease, background 0.14s ease, color 0.14s ease, box-shadow 0.12s ease;
+}
+
+.btn.secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+}
+
+.btn.secondary:hover:not(:disabled) {
+  background: var(--bg);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.btn.primary {
+  background: var(--blue);
+  color: #FFFFFF;
+  border: 1.5px solid var(--blue);
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: var(--blue-hover);
+  border-color: var(--blue-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 var(--ink);
+}
+
+.btn.danger {
+  background: var(--red);
+  color: #FFFFFF;
+  border: 1.5px solid var(--red);
+}
+
+.btn.danger:hover:not(:disabled) {
+  background: var(--red-hover);
+  border-color: var(--red-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 var(--ink);
+}
+
+.btn.dark {
+  background: var(--ink);
+  color: #FFFFFF;
+  border: 1.5px solid var(--ink);
+}
+
+.btn.dark:hover:not(:disabled) {
+  background: #2B2B2B;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 rgba(20, 20, 20, 0.35);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   09. CONTROLS — Segmented Pill Control (OPT 1 | OPT 2 | OPT 3)
+   ========================================================================== */
+.seg-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  gap: 2px;
+}
+
+.seg-pill button {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  border-radius: var(--r-pill);
+  padding: 6px 14px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.seg-pill button:hover:not([aria-pressed="true"]) {
+  background: var(--bg);
+}
+
+.seg-pill button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   11. CONTAINERS — Spec Cards, Numbered Headers & Alert Banner
+   ========================================================================== */
+.spec-card {
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-8);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.spec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 13px 18px;
+  border-bottom: 1.5px solid var(--ink);
+  background: var(--surface);
+}
+
+.spec-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sec-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 24px;
+  padding: 0 6px;
+  background: var(--ink);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  border-radius: var(--r-4);
+  flex-shrink: 0;
+}
+
+.spec-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+}
+
+.spec-body {
+  padding: 18px;
+}
+
+/* Signature ALERT Banner ('ALERT: System update.') */
+.alert-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 11px 15px;
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-8);
+  box-shadow: none;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.alert-bar.warning {
+  background: #FFF9E0;
+}
+
+.alert-bar.critical {
+  background: #FFF0F1;
+}
+
+.alert-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.alert-ico {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.alert-bar.critical .alert-ico {
+  background: var(--red);
+}
+
+/* Badges & Tags (4px Radius) */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: var(--r-4);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border: 1.5px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.tag.normal {
+  background: #EAF7EE;
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.tag.warning {
+  background: var(--yellow);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.tag.critical {
+  background: var(--red);
+  border-color: var(--ink);
+  color: #FFFFFF;
+}
+
+.tag.blue {
+  background: var(--blue);
+  border-color: var(--ink);
+  color: #FFFFFF;
+}
+
+.tag.solid {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #FFFFFF;
+}
+
+.sev-normal { color: var(--green); }
+.sev-warning { color: #9A6700; }
+.sev-critical { color: var(--red); }
+
+/* Grids & Helpers */
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.below {
+  margin-top: 20px;
+}
+
+/* ==========================================================================
+   OVERVIEW PRODUCTION LINE & 420MS ZOOM-IN ANIMATION
+   ========================================================================== */
+.signals {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.signals > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.diagram {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 16px 12px 6px;
+  background:
+    linear-gradient(to right, rgba(20, 20, 20, 0.045) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(to bottom, rgba(20, 20, 20, 0.045) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--surface);
+}
+
+.diagram.is-zooming {
+  overflow: hidden;
+}
+
+.diagram > svg {
+  width: 100%;
+  min-width: 860px;
+  display: block;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.diagram > svg.zooming-in {
+  transform: scale(2.35);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.machine {
+  cursor: pointer;
+  outline: none;
+}
+
+.hit {
+  fill: var(--blue);
+  fill-opacity: 0;
+  transition: fill-opacity 0.16s ease;
+}
+
+.machine:hover .hit,
+.machine:focus .hit {
+  fill-opacity: 0.10;
+}
+
+.machine:focus-visible .hit {
+  stroke: var(--blue);
+  stroke-width: 2;
+}
+
+.name {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+.badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.diagram-foot {
+  padding: 12px 18px;
+  border-top: 1.5px solid var(--ink);
+  background: var(--surface-tint);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.tip {
+  position: fixed;
+  z-index: 80;
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-8);
+  box-shadow: none;
+  padding: 12px 14px;
+  width: 265px;
+  pointer-events: none;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.tip b {
+  display: block;
+  font-size: 13px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.tip div {
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   EQUIPMENT DETAILS — 2-Column Architectural Spec-Sheet (42% / 58%)
+   ========================================================================== */
+.eq-enter {
+  animation: eqArrive 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes eqArrive {
+  from { opacity: 0; transform: scale(0.975) translateY(6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.eq-subhead {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.eq-subhead-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.eq-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.eq-title-group h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.eq-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.eq-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, transform 0.1s ease;
+}
+
+.eq-pill:hover {
+  background: var(--bg);
+  transform: translateY(-1px);
+}
+
+.eq-pill.is-active {
+  background: var(--ink);
+  color: #FFFFFF;
+}
+
+.eq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  gap: 20px;
+  align-items: start;
+}
+
+/* [01] Equipment View Blueprint Box */
+.eq-canvas {
+  position: relative;
+  min-height: 270px;
+  padding: 24px 20px 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(to right, rgba(20, 20, 20, 0.055) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(to bottom, rgba(20, 20, 20, 0.055) 1px, transparent 1px) 0 0 / 20px 20px,
+    var(--surface-tint);
+}
+
+.eq-canvas svg {
+  max-width: 86%;
+  max-height: 210px;
+  width: auto;
+  height: auto;
+}
+
+.eq-dual-pill {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-pill);
+  box-shadow: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.eq-dual-sep {
+  width: 1px;
+  height: 12px;
+  background: var(--ink);
+}
+
+/* [02] 3-Part Telemetry & Ideal Band Grid (0px Structural Dividers) */
+.kpi-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.kpi-cell {
+  padding: 16px;
+  border-right: 1.5px solid var(--ink);
+}
+
+.kpi-cell:last-child {
+  border-right: 0;
+}
+
+.kpi-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+
+.kpi-val {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.kpi-sub {
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  line-height: 1.35;
+}
+
+/* [03] Process Context Table */
+.ctx-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ctx-table tr {
+  border-bottom: 1px solid var(--divider);
+}
+
+.ctx-table tr:last-child {
+  border-bottom: 0;
+}
+
+.ctx-table td {
+  padding: 10px 0;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.ctx-table td.ctx-val {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  padding-right: 10px;
+  white-space: nowrap;
+}
+
+.ctx-table td.ctx-tag {
+  text-align: right;
+  width: 1%;
+  white-space: nowrap;
+}
+
+/* [04] & [05] Smooth Cubic Bézier Interactive Charts */
+.chart-wrap {
+  position: relative;
+  width: 100%;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.chart-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.chart-tip {
+  position: absolute;
+  top: 14%;
+  z-index: 5;
+  min-width: 165px;
+  max-width: 245px;
+  padding: 9px 12px;
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-6);
+  box-shadow: none;
+  pointer-events: none;
+  transition: left 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chart-tip-val {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.chart-tip-sub {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--ink-muted);
+  line-height: 1.3;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-line {
+  width: 14px;
+  height: 3px;
+  display: inline-block;
+  border-radius: 2px;
+}
+
+/* [06] Prediction Reasoning Bullets */
+.reason-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.reason-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.reason-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.reason-dot.normal { background: var(--green); }
+.reason-dot.warning { background: var(--yellow); }
+.reason-dot.critical { background: var(--red); }
+
+/* [07] Related Decisions List */
+.rel-list {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.rel-row {
+  width: 100%;
+  text-align: left;
+  background: var(--surface-tint);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-6);
+  padding: 12px 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.rel-row:hover {
+  background: var(--surface);
+  border-color: var(--blue);
+  box-shadow: none;
+}
+
+.rel-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.rel-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 2px;
+}
+
+.rel-sub {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.rel-empty {
+  padding: 16px;
+  border: 1.5px dashed var(--ink);
+  border-radius: var(--r-6);
+  background: var(--surface-tint);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+/* ==========================================================================
+   SECONDARY VIEWS — Lists, Facts, Bands, Filters, Tables, Drawer, Footer
+   ========================================================================== */
+.listing {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 0;
+  border-top: 1px solid var(--divider);
+}
+
+.listing:first-child {
+  border-top: 0;
+  padding-top: 2px;
+}
+
+.listing b {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.listing small {
+  display: block;
+  margin-top: 2px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 0 14px;
+  margin: 6px 0 14px;
+}
+
+.facts > * {
+  margin: 0;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--divider);
+  font-size: 12.5px;
+}
+
+.facts dt {
+  color: var(--ink-muted);
+}
+
+.facts dd {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.four {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 28px;
+}
+
+.four small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.four b {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.band {
+  height: 14px;
+  position: relative;
+  background: var(--bg);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-4);
+  margin: 8px 0 6px;
+}
+
+.band::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -5px;
+  bottom: -5px;
+  border-left: 2px dashed var(--ink);
+}
+
+.band i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--blue);
+}
+
+.choice-card.selected {
+  outline: 2.5px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.filters label {
+  display: inline-grid;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+select.spec-select {
+  appearance: none;
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23141414' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 12px center;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-6);
+  padding: 7px 34px 7px 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  background: var(--bg);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-pill);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--blue);
+  border: 2px solid var(--ink);
+  cursor: pointer;
+}
+
+.scroller {
+  overflow-x: auto;
+}
+
+table.log-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+table.log-table th {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 11px 12px;
+  border-bottom: 2px solid var(--ink);
+  background: var(--surface-tint);
+}
+
+table.log-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--divider);
+  font-size: 12.5px;
+  vertical-align: middle;
+}
+
+table.log-table tbody tr:hover {
+  background: var(--surface-tint);
+}
+
+/* Slide-over Alerts Drawer */
+#drawer {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: min(460px, 100vw);
+  max-width: 100vw;
+  border: 0;
+  border-left: 2px solid var(--ink);
+  border-radius: 0;
+  padding: 24px;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: -10px 0 36px rgba(20, 20, 20, 0.2);
+}
+
+#drawer::backdrop {
+  background: rgba(20, 20, 20, 0.45);
+}
+
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid var(--ink);
+}
+
+#messages .spec-card {
+  margin-bottom: 14px;
+}
+
+footer {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 18px clamp(16px, 3vw, 36px) 32px;
+  border-top: 2px solid var(--ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gica-foot-mark {
+  width: 20px;
+  height: 20px;
+  display: block;
+  flex-shrink: 0;
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2.5px solid var(--blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+@media (max-width: 980px) {
+  .eq-grid,
+  .cols,
+  .three {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 780px) {
+  .topbar {
+    padding: 10px 12px 4px;
+  }
+  .topbar-inner {
+    width: 100%;
+    border-radius: 26px;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 6px 8px;
+    min-height: auto;
+  }
+  .brand-btn {
+    height: 36px;
+    padding: 0 10px 0 8px;
+    gap: 7px;
+  }
+  .gica-logo-svg {
+    height: 22px;
+  }
+  .brand-sep {
+    height: 16px;
+  }
+  .brand-title {
+    font-size: 12px;
+  }
+  #bell {
+    height: 36px;
+    padding: 0 14px;
+    font-size: 12px;
+  }
+  .nav-tabs {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 4px 0 0;
+  }
+  .nav-tab {
+    padding: 6px 10px;
+    font-size: 12px;
+    flex: 1;
+  }
+}
+
+@media (max-width: 720px) {
+  .kpi-trio {
+    grid-template-columns: 1fr;
+  }
+  .kpi-cell {
+    border-right: 0;
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .kpi-cell:last-child {
+    border-bottom: 0;
+  }
+}
+</style>
+</head>
+<body>
+
+  <!-- 10. Floating Dark Pill Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand-btn" data-go="overview" aria-label="GICA · KILN-SHADOW Overview">
+        <!-- Official GICA (Groupe Industriel des Ciments d'Algérie) Inline SVG Logo -->
+        <svg class="gica-logo-svg" viewBox="0 0 286 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GICA — Groupe Industriel des Ciments d'Algérie">
+          <defs>
+            <clipPath id="gica-nav-swirl-clip">
+              <circle cx="49" cy="51" r="44.8"/>
+            </clipPath>
+          </defs>
+
+          <!-- Left Square Emblem: Inscribed Circle + 180°-Symmetrical Rotary Swirl -->
+          <rect x="2" y="4" width="94" height="94" fill="#FFFFFF" stroke="#073A5B" stroke-width="2.2"/>
+          <g clip-path="url(#gica-nav-swirl-clip)">
+            <!-- Upper-Right to Lower-Left Sweeping Parallel Ribbon (6 fine concentric curves) -->
+            <g fill="none" stroke="#073A5B" stroke-width="2" stroke-linecap="butt">
+              <path d="M96 33 H49 C34 33 28 45 34 60"/>
+              <path d="M96 29.2 H49 C30.5 29.2 23.5 44 31.5 61.5"/>
+              <path d="M96 25.4 H49 C27 25.4 19 43 29 63"/>
+              <path d="M96 21.6 H49 C23.5 21.6 14.5 42 26.5 64.5"/>
+              <path d="M96 17.8 H49 C20 17.8 10 41 24 66"/>
+              <path d="M96 14 H49 C16.5 14 5.5 40 21.5 67.5"/>
+            </g>
+            <!-- 180°-Symmetrical Lower-Left to Upper-Right Sweeping Parallel Ribbon -->
+            <g transform="rotate(180 49 51)" fill="none" stroke="#073A5B" stroke-width="2" stroke-linecap="butt">
+              <path d="M96 33 H49 C34 33 28 45 34 60"/>
+              <path d="M96 29.2 H49 C30.5 29.2 23.5 44 31.5 61.5"/>
+              <path d="M96 25.4 H49 C27 25.4 19 43 29 63"/>
+              <path d="M96 21.6 H49 C23.5 21.6 14.5 42 26.5 64.5"/>
+              <path d="M96 17.8 H49 C20 17.8 10 41 24 66"/>
+              <path d="M96 14 H49 C16.5 14 5.5 40 21.5 67.5"/>
+            </g>
+            <!-- Solid Navy Central Core & White Center Dot -->
+            <circle cx="49" cy="51" r="18" fill="#073A5B"/>
+            <circle cx="49" cy="51" r="2.7" fill="#FFFFFF"/>
+          </g>
+          <circle cx="49" cy="51" r="45.5" fill="none" stroke="#073A5B" stroke-width="2"/>
+
+          <!-- Right GICA / جيكا Emblem -->
+          <g>
+            <!-- Thick Rounded-Rectangle Enclosure Frame + Integrated Bottom Baseline & ج Stroke -->
+            <path d="M256 60 V17 Q256 10 248 10 H121 Q113 10 113 17 V72 Q113 80 121 80 H247 Q256 80 256 72 L222 53"
+                  fill="none" stroke="#073A5B" stroke-width="10.2" stroke-linecap="butt" stroke-linejoin="round"/>
+            <!-- Crisp Diagonal Cut Mask on Right Frame Ending Above ج -->
+            <polygon points="249,54 263,62 263,68 249,60" fill="#FFFFFF"/>
+
+            <!-- Stylized Geometric Arabic ك (Kaf) -->
+            <path d="M161 25 L133 45 Q128 49 133 53 L165 80"
+                  fill="none" stroke="#073A5B" stroke-width="10.2" stroke-linecap="butt" stroke-linejoin="round"/>
+
+            <!-- Stylized Geometric Arabic ي (Ya) Vertical Tooth -->
+            <line x1="186" y1="80" x2="186" y2="55" stroke="#073A5B" stroke-width="10.2" stroke-linecap="butt"/>
+
+            <!-- Two Crisp Square Dots Below ي & Rectangular Dot Below ج -->
+            <rect x="171.5" y="88.5" width="9.5" height="9" fill="#073A5B"/>
+            <rect x="186" y="88.5" width="9.5" height="9" fill="#073A5B"/>
+            <rect x="225" y="88.5" width="16.5" height="9" fill="#073A5B"/>
+
+            <!-- Clean Geometric Latin GICA Lettering in Upper Interior -->
+            <text x="206" y="46" text-anchor="middle" font-family="Poppins, -apple-system, sans-serif" font-weight="700" font-size="29.5" letter-spacing="0.8" fill="#073A5B">GICA</text>
+
+            <!-- Vertical Rotated GROUPE Along Right Edge -->
+            <text x="275" y="48" text-anchor="middle" transform="rotate(-90 275 48)" font-family="Poppins, -apple-system, sans-serif" font-weight="700" font-size="11.5" letter-spacing="1.6" fill="#073A5B">GROUPE</text>
+          </g>
+        </svg>
+
+        <!-- Vertical Architectural Divider -->
+        <span class="brand-sep" aria-hidden="true"></span>
+
+        <span class="brand-title">KILN-SHADOW</span>
+      </button>
+
+      <nav id="nav" class="nav-tabs" aria-label="Main navigation"></nav>
+
+      <div class="nav-right">
+        <button type="button" id="bell" aria-label="Open notifications">
+          <span>Alerts</span>
+          <span id="count" class="alert-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main>
+    <section class="page-band" aria-label="Page title and scenario">
+      <div>
+        <div id="crumb" class="page-kicker">SCAEK / GICA · PRODUCTION LINE 01</div>
+        <h1 id="title">Kiln Intelligence Overview</h1>
+      </div>
+      <div id="scenarios" class="seg-pill" role="group" aria-label="Demo scenario"></div>
+    </section>
+
+    <div id="workspace"></div>
+  </main>
+
+  <!-- Hover Tooltip for Production Line -->
+  <div id="tip" class="tip" hidden></div>
+
+  <!-- Alerts Modal Drawer -->
+  <dialog id="drawer">
+    <div class="drawer-head">
+      <div class="spec-title-wrap">
+        <span class="sec-num">!</span>
+        <h2 class="spec-title" style="font-size:16px">Notifications</h2>
+      </div>
+      <button type="button" class="btn secondary" data-action="close-drawer">Close</button>
+    </div>
+    <div id="messages"></div>
+  </dialog>
+
+  <footer>
+    <div>SIMULATED DATA · ADVISORY ONLY · KILN-SHADOW</div>
+    <div class="footer-brand">
+      <!-- Matching Compact GICA Square Swirl Emblem -->
+      <svg class="gica-foot-mark" viewBox="0 0 98 98" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <clipPath id="gica-foot-swirl-clip">
+            <circle cx="49" cy="49" r="44.5"/>
+          </clipPath>
+        </defs>
+        <rect x="2" y="2" width="94" height="94" fill="#FFFFFF" stroke="#073A5B" stroke-width="3.2"/>
+        <g clip-path="url(#gica-foot-swirl-clip)">
+          <g fill="none" stroke="#073A5B" stroke-width="2.6" stroke-linecap="butt">
+            <path d="M96 31 H49 C34 31 28 43 34 58"/>
+            <path d="M96 26.8 H49 C30 26.8 23 42 31 59.8"/>
+            <path d="M96 22.6 H49 C26 22.6 18 41 28 61.6"/>
+            <path d="M96 18.4 H49 C22 18.4 13 40 25 63.4"/>
+            <path d="M96 14.2 H49 C18 14.2 8 39 22 65.2"/>
+          </g>
+          <g transform="rotate(180 49 49)" fill="none" stroke="#073A5B" stroke-width="2.6" stroke-linecap="butt">
+            <path d="M96 31 H49 C34 31 28 43 34 58"/>
+            <path d="M96 26.8 H49 C30 26.8 23 42 31 59.8"/>
+            <path d="M96 22.6 H49 C26 22.6 18 41 28 61.6"/>
+            <path d="M96 18.4 H49 C22 18.4 13 40 25 63.4"/>
+            <path d="M96 14.2 H49 C18 14.2 8 39 22 65.2"/>
+          </g>
+          <circle cx="49" cy="49" r="18.5" fill="#073A5B"/>
+          <circle cx="49" cy="49" r="3" fill="#FFFFFF"/>
+        </g>
+        <circle cx="49" cy="49" r="45.2" fill="none" stroke="#073A5B" stroke-width="2.8"/>
+      </svg>
+      <span>SCAEK / GICA · ALGERIA</span>
+    </div>
+  </footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ==========================================================================
+     1. Constants, Labels & Formatting Helpers
+     ========================================================================== */
+  const MIN = '−', EN = '–', ARR = '→', PM = '±';
+  const HZ = [15, 30, 45, 60];
+  const SCN = ['normal', 'warning', 'critical'];
+  const SCN_SHORT = { normal: 'Normal', warning: 'Warning', critical: 'Critical' };
+  const EQ_ORDER = ['feed', 'preheater', 'calciner', 'kiln1', 'kiln2', 'kiln3', 'cooler'];
+  const SEV_LABEL = { normal: 'Normal', warning: 'Warning', critical: 'Critical' };
+  const RANK = { normal: 0, warning: 1, critical: 2 };
+  const COLOR = { normal: '#15803D', warning: '#D99B00', critical: '#E6242F' };
+  const SYMBOL = { normal: '●', warning: '▲', critical: '◆' };
+
+  const NAMES = {
+    overview: 'Kiln Intelligence Overview',
+    equipment: 'Equipment Details',
+    decisions: 'Decisions',
+    history: 'Incident History',
+    radar: 'Pending Decision Radar',
+    lab: 'Scenario Lab',
+    gate: 'Safety Review',
+    workflow: 'Predictive Decision Workflow',
+    passport: 'Decision Passport',
+    replay: 'Time Travel Replay'
+  };
+
+  const NAV_ITEMS = [
+    { key: 'overview', label: 'Overview' },
+    { key: 'equipment', label: 'Equipment' },
+    { key: 'decisions', label: 'Decisions' },
+    { key: 'history', label: 'History' }
+  ];
+
+  function $(id) { return document.getElementById(id); }
+
+  function num(v, dp) {
+    const digits = typeof dp === 'number' ? dp : 0;
+    return Number(v).toLocaleString('en-US', {
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits
+    });
+  }
+
+  function signed(v, dp) {
+    const digits = typeof dp === 'number' ? dp : 0;
+    const s = num(Math.abs(v), digits);
+    return v > 0 ? '+' + s : (v < 0 ? MIN + s : s);
+  }
+
+  function label(state) { return SYMBOL[state] + ' ' + SEV_LABEL[state]; }
+
+  function time(t) {
+    const m = 615 + t;
+    return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+  }
+
+  /* ==========================================================================
+     2. Complete Original KILN-SHADOW Datasets
+     ========================================================================== */
+  const EQ = {
+    feed: {
+      name: 'Raw Meal Feed', group: 'RAW MEAL FEED', label: 'Raw Meal Feed',
+      metric: 'Raw meal feed rate', mshort: 'Feed rate',
+      unit: 't/h', ref: 120, tol: 6, cur: 116, dp: 0,
+      mtype: 'Weigh-feeder flow · online measurement', tag: 'SENSOR',
+      f: { normal: [117, 118, 118, 119], warning: [116, 116, 116, 116], critical: [116, 116, 116, 116] },
+      u: [1, 1.5, 2, 2.5],
+      hist: { normal: [118, 117, 117, 116, 116], warning: [118, 117, 117, 116, 116], critical: [120, 118, 116, 116, 116] },
+      ctx: [
+        ['Raw meal feed rate', '116 t/h', 'SENSOR'],
+        ['Raw meal temperature', '78 °C (ref. 80)', 'SENSOR'],
+        ['Feed stability (CV, 10 min)', '1.8 %', 'CALC'],
+        ['Bucket elevator load', '64 %', 'SENSOR'],
+        ['Raw meal LSF (last sample)', '96.8', 'LAB']
+      ],
+      rel: ['DEC-0412']
+    },
+    preheater: {
+      name: 'Cyclone Preheater', group: 'CYCLONE PREHEATER', label: 'Cyclone Preheater',
+      metric: 'Preheater outlet gas temperature', mshort: 'Gas temperature',
+      unit: '°C', ref: 820, tol: 25, cur: 805, dp: 0,
+      mtype: 'Gas temperature · thermocouple, stage-1 outlet', tag: 'SENSOR',
+      f: { normal: [806, 808, 810, 812], warning: [804, 803, 802, 801], critical: [808, 812, 815, 818] },
+      u: [3, 5, 6, 8],
+      hist: { normal: [802, 803, 804, 805, 805], warning: [808, 807, 806, 806, 805], critical: [799, 800, 802, 803, 805] },
+      ctx: [
+        ['Outlet gas temperature', '805 °C', 'SENSOR'],
+        ['Gas draft', MIN + '4.1 mbar (ref. ' + MIN + '4.5)', 'SENSOR'],
+        ['Cyclone 4 differential pressure', '12.6 mbar', 'SENSOR'],
+        ['O₂ at preheater outlet', '3.1 %', 'SENSOR'],
+        ['ID fan speed', '86 %', 'SENSOR']
+      ],
+      rel: []
+    },
+    calciner: {
+      name: 'Precalciner', group: 'PRECALCINER', label: 'Precalciner',
+      metric: 'Calciner gas temperature', mshort: 'Gas temperature',
+      unit: '°C', ref: 880, tol: 20, cur: 892, dp: 0,
+      mtype: 'Gas temperature · thermocouple, calciner outlet', tag: 'SENSOR',
+      f: { normal: [890, 888, 886, 884], warning: [891, 890, 889, 888], critical: [893, 894, 895, 895] },
+      u: [3, 4, 5, 6],
+      hist: { normal: [889, 890, 891, 892, 892], warning: [890, 891, 891, 892, 892], critical: [888, 889, 890, 891, 892] },
+      ctx: [
+        ['Calciner temperature', '892 °C', 'SENSOR'],
+        ['Calciner fuel share', '58 %', 'SENSOR'],
+        ['Tertiary air temperature', '845 °C', 'SENSOR'],
+        ['Degree of calcination', '93 %', 'EST']
+      ],
+      rel: ['DEC-0416']
+    },
+    kiln1: {
+      name: 'Kiln Inlet', group: 'ROTARY KILN · ZONE 01', label: 'Zone 01 · Inlet',
+      metric: 'Kiln inlet gas temperature', mshort: 'Inlet gas temperature',
+      unit: '°C', ref: 1050, tol: 40, cur: 1035, dp: 0,
+      mtype: 'Gas temperature · inlet thermocouple / analyser', tag: 'SENSOR',
+      f: { normal: [1038, 1041, 1044, 1046], warning: [1032, 1029, 1027, 1025], critical: [1040, 1046, 1050, 1053] },
+      u: [5, 8, 10, 12],
+      hist: { normal: [1030, 1031, 1033, 1034, 1035], warning: [1040, 1039, 1038, 1036, 1035], critical: [1028, 1029, 1031, 1033, 1035] },
+      ctx: [
+        ['Inlet gas temperature', '1,035 °C', 'SENSOR'],
+        ['Kiln inlet O₂', '2.4 %', 'SENSOR'],
+        ['Kiln inlet CO', '180 ppm', 'SENSOR'],
+        ['Material temperature', '870 °C', 'EST']
+      ],
+      rel: ['DEC-0412']
+    },
+    kiln2: {
+      name: 'Transition Zone', group: 'ROTARY KILN · ZONE 02', label: 'Zone 02 · Transition',
+      metric: 'Transition-zone material temperature (estimated)', mshort: 'Material temperature (est.)',
+      unit: '°C', ref: 1320, tol: 40, cur: 1295, dp: 0,
+      mtype: 'Material temperature · model estimate from shell scanner + process data', tag: 'EST',
+      f: { normal: [1300, 1305, 1309, 1312], warning: [1290, 1286, 1283, 1280], critical: [1298, 1302, 1306, 1309] },
+      u: [4, 7, 9, 11],
+      hist: { normal: [1298, 1296, 1295, 1294, 1295], warning: [1312, 1309, 1305, 1300, 1295], critical: [1290, 1291, 1292, 1294, 1295] },
+      ctx: [
+        ['Material temperature', '1,295 °C', 'EST'],
+        ['Shell temperature (scanner)', '285 °C', 'SENSOR'],
+        ['Kiln rotation speed', '3.8 rpm', 'SENSOR'],
+        ['Kiln drive torque', '61 %', 'SENSOR']
+      ],
+      rel: ['DEC-0415']
+    },
+    kiln3: {
+      name: 'Burning Zone', group: 'ROTARY KILN · ZONE 03', label: 'Zone 03 · Burning',
+      metric: 'Burning-zone temperature', mshort: 'Temperature',
+      unit: '°C', ref: 1450, tol: 30, cur: 1438, dp: 0,
+      mtype: 'Burning-zone temperature · pyrometer + model correction', tag: 'SENSOR',
+      f: { normal: [1440, 1442, 1444, 1445], warning: [1439, 1440, 1441, 1441], critical: [1461, 1485, 1493, 1495] },
+      u: [4, 7, 10, 12],
+      hist: { normal: [1436, 1437, 1439, 1438, 1438], warning: [1436, 1437, 1439, 1438, 1438], critical: [1421, 1423, 1424, 1429, 1438] },
+      ctx: [
+        ['Burning-zone temperature (pyrometer)', '1,438 °C', 'SENSOR'],
+        ['Main burner fuel rate', '6.1 t/h', 'SENSOR'],
+        ['Secondary air temperature', '1,020 °C', 'SENSOR'],
+        ['Kiln drive torque', '62 %', 'SENSOR'],
+        ['Specific thermal energy', '3.31 GJ/t clinker', 'EST'],
+        ['Free lime (soft sensor)', '1.6 % ±0.3', 'EST'],
+        ['Free lime (last laboratory)', '1.4 % · 09:30 sample', 'LAB']
+      ],
+      rel: ['DEC-0412', 'DEC-0415']
+    },
+    cooler: {
+      name: 'Clinker Cooler', group: 'CLINKER COOLER', label: 'Clinker Cooler',
+      metric: 'Clinker temperature at cooler outlet', mshort: 'Clinker temperature',
+      unit: '°C', ref: 120, tol: 25, cur: 135, dp: 0,
+      mtype: 'Clinker temperature · IR sensor at cooler discharge', tag: 'SENSOR',
+      f: { normal: [133, 131, 129, 128], warning: [136, 137, 137, 138], critical: [136, 137, 138, 138] },
+      u: [3, 4, 5, 6],
+      hist: { normal: [138, 137, 136, 135, 135], warning: [133, 134, 134, 135, 135], critical: [131, 132, 133, 134, 135] },
+      ctx: [
+        ['Clinker temperature', '135 °C', 'SENSOR'],
+        ['Grate speed', '9.2 strokes/min', 'SENSOR'],
+        ['Under-grate pressure, chamber 1', '58 mbar', 'SENSOR'],
+        ['Secondary air temperature', '1,020 °C', 'SENSOR']
+      ],
+      rel: []
+    }
+  };
+
+  /* ==========================================================================
+     3. Original Inline SVG Schematics (All 7 Production Stages)
+     ========================================================================== */
+  const STEEL_GRAD = '<linearGradient id="sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D3DEE5"/><stop offset="0.48" stop-color="#F7FAFB"/><stop offset="1" stop-color="#C1CFD8"/></linearGradient>';
+  const SHELL_GRAD = '<linearGradient id="kg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF2F5"/><stop offset="0.35" stop-color="#F8FAFB"/><stop offset="1" stop-color="#B7C7D1"/></linearGradient>';
+
+  function cyclone(x, y) {
+    return '<rect x="' + (x + 20) + '" y="' + (y - 8) + '" width="18" height="9" fill="#E7EEF2" stroke="#5E7888" stroke-width="1"/>' +
+      '<rect x="' + x + '" y="' + y + '" width="58" height="32" rx="5" fill="url(#sg)" stroke="#5E7888" stroke-width="1.2"/>' +
+      '<path d="M' + x + ' ' + (y + 32) + ' H' + (x + 58) + ' L' + (x + 37) + ' ' + (y + 64) + ' H' + (x + 21) + ' Z" fill="url(#sg)" stroke="#5E7888" stroke-width="1.2"/>' +
+      '<path d="M' + (x + 29) + ' ' + (y + 64) + ' V' + (y + 76) + '" stroke="#5E7888" stroke-width="2.2"/>';
+  }
+
+  function kilnZoneSvg(z) {
+    const heat = { '01': ['#EADFCB', '#EBCF9F'], '02': ['#EBCF9F', '#E9B576'], '03': ['#E9B576', '#E2883B'] }[z];
+    let shell;
+    if (z === '01') shell = 'M9 12 H230 V60 H9 Q2 60 2 36 Q2 12 9 12 Z';
+    else if (z === '03') shell = 'M0 12 H221 Q228 12 228 36 Q228 60 221 60 H0 Z';
+    else shell = 'M0 12 H230 V60 H0 Z';
+    const tyre = { '01': [64], '02': [176], '03': [104] }[z];
+    let s = '<svg width="230" height="84" viewBox="0 0 230 84" fill="none" xmlns="http://www.w3.org/2000/svg"><defs>' + SHELL_GRAD +
+      '<linearGradient id="hg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="' + heat[0] + '"/><stop offset="1" stop-color="' + heat[1] + '"/></linearGradient></defs>';
+    tyre.forEach(function (x) {
+      s += '<path d="M' + (x - 5) + ' 84 L' + (x + 1) + ' 64 H' + (x + 11) + ' L' + (x + 17) + ' 84 Z" fill="#DCE6EC" stroke="#9DB0BC" stroke-width="1"/>';
+    });
+    if (z === '02') {
+      s += '<path d="M44 84 L50 66 H86 L92 84 Z" fill="#DCE6EC" stroke="#9DB0BC" stroke-width="1"/><rect x="52" y="64" width="34" height="14" rx="3" fill="#E7EEF2" stroke="#5E7888" stroke-width="1"/>';
+    }
+    s += '<path d="' + shell + '" fill="url(#kg)" stroke="#5E7888" stroke-width="1.2"/>';
+    s += '<rect x="' + (z === '01' ? 8 : 0) + '" y="31" width="' + (z === '01' ? 222 : (z === '03' ? 220 : 230)) + '" height="10" rx="5" fill="url(#hg)" fill-opacity="0.9"/>';
+    tyre.forEach(function (x) {
+      s += '<rect x="' + x + '" y="7" width="12" height="58" rx="2" fill="#8FA4B1"/>';
+    });
+    if (z === '02') {
+      s += '<rect x="62" y="5" width="16" height="62" rx="2" fill="#7F97A5"/><path d="M64 9 H76 M64 15 H76 M64 21 H76 M64 51 H76 M64 57 H76 M64 63 H76" stroke="#A9BAC5" stroke-width="1"/>';
+    }
+    if (z === '01') s += '<rect x="2" y="14" width="7" height="44" rx="2" fill="#9DB0BC"/>';
+    if (z !== '01') s += '<path d="M0.5 12 V60" stroke="#5E7888" stroke-width="1" stroke-dasharray="2 2"/>';
+    if (z === '03') s += '<ellipse cx="212" cy="36" rx="14" ry="6" fill="#E39548" fill-opacity="0.35"/>';
+    s += '</svg>';
+    return s;
+  }
+
+  const EQ_SVG = {
+    feed: '<svg width="120" height="230" viewBox="0 0 120 230" fill="none" xmlns="http://www.w3.org/2000/svg"><defs>' + STEEL_GRAD + '</defs>' +
+      '<path d="M28 150 L24 206 M76 150 L80 206" stroke="#7F97A5" stroke-width="2"/>' +
+      '<path d="M22 40 Q22 22 52 18 Q82 22 82 40 V150 L60 176 H44 L22 150 Z" fill="url(#sg)" stroke="#5E7888" stroke-width="1.2"/>' +
+      '<path d="M22 70 H82 M22 110 H82" stroke="#C9D6DE" stroke-width="1"/><path d="M22 150 H82" stroke="#9DB0BC" stroke-width="1"/>' +
+      '<rect x="40" y="176" width="24" height="10" rx="2" fill="#9DB0BC"/>' +
+      '<rect x="28" y="190" width="66" height="12" rx="6" fill="#E7EEF2" stroke="#5E7888" stroke-width="1.2"/>' +
+      '<circle cx="35" cy="196" r="3" fill="#9DB0BC"/><circle cx="87" cy="196" r="3" fill="#9DB0BC"/>' +
+      '<rect x="96" y="6" width="14" height="224" rx="2" fill="#EEF3F6" stroke="#5E7888" stroke-width="1.2"/>' +
+      '<path d="M103 14 V222" stroke="#C9D6DE" stroke-width="1" stroke-dasharray="3 3"/><path d="M94 196 H96" stroke="#5E7888" stroke-width="1.2"/></svg>',
+    preheater: '<svg width="170" height="360" viewBox="0 0 170 360" fill="none" xmlns="http://www.w3.org/2000/svg"><defs>' + STEEL_GRAD + '</defs>' +
+      '<path d="M10 4 V360 M160 4 V360" stroke="#C9D6DE" stroke-width="2"/>' +
+      '<path d="M10 4 H160 M10 76 H160 M10 146 H160 M10 216 H160 M10 286 H160" stroke="#DFE8ED" stroke-width="1.5"/>' +
+      '<path d="M117 76 V26 H82 M53 146 V110 H88 M117 216 V166 H82 M150 360 V250 H146" stroke="#9DB0BC" stroke-width="5" stroke-linejoin="round" fill="none"/>' +
+      cyclone(24, 14) + cyclone(88, 84) + cyclone(24, 154) + cyclone(88, 224) +
+      '<path d="M53 6 V1 H160" stroke="#9DB0BC" stroke-width="4" fill="none"/></svg>',
+    calciner: '<svg width="70" height="260" viewBox="0 0 70 260" fill="none" xmlns="http://www.w3.org/2000/svg"><defs>' + STEEL_GRAD + '</defs>' +
+      '<path d="M35 34 V18 Q35 6 22 6 H0" stroke="#9DB0BC" stroke-width="6" fill="none" stroke-linecap="round"/>' +
+      '<path d="M54 176 H70" stroke="#9DB0BC" stroke-width="5"/>' +
+      '<rect x="16" y="32" width="38" height="170" rx="8" fill="url(#sg)" stroke="#5E7888" stroke-width="1.2"/>' +
+      '<rect x="17" y="130" width="36" height="71" rx="7" fill="#E39548" fill-opacity="0.13"/>' +
+      '<path d="M16 196 L30 226 H40 L54 196" fill="url(#sg)" stroke="#5E7888" stroke-width="1.2"/>' +
+      '<path d="M35 226 V260" stroke="#5E7888" stroke-width="4"/>' +
+      '<circle cx="23" cy="186" r="2" fill="#E39548"/><circle cx="47" cy="190" r="2" fill="#E39548"/></svg>',
+    kiln1: kilnZoneSvg('01'),
+    kiln2: kilnZoneSvg('02'),
+    kiln3: kilnZoneSvg('03'),
+    cooler: '<svg width="150" height="84" viewBox="0 0 150 84" fill="none" xmlns="http://www.w3.org/2000/svg"><defs>' + STEEL_GRAD + '</defs>' +
+      '<rect x="1" y="4" width="30" height="62" rx="3" fill="url(#sg)" stroke="#5E7888" stroke-width="1.2"/>' +
+      '<rect x="3" y="20" width="26" height="32" rx="2" fill="#E39548" fill-opacity="0.16"/>' +
+      '<path d="M4 36 H26" stroke="#5E7888" stroke-width="3" stroke-linecap="round"/><path d="M4 36 L-2 33 V39 Z" fill="#E39548" fill-opacity="0.6"/>' +
+      '<rect x="24" y="40" width="120" height="32" rx="4" fill="url(#sg)" stroke="#5E7888" stroke-width="1.2"/>' +
+      '<path d="M30 60 H138" stroke="#9DB0BC" stroke-width="1.2" stroke-dasharray="6 3"/>' +
+      '<path d="M30 56 Q50 48 70 54 T110 56 T138 58" stroke="#9DB0BC" stroke-width="1.2" fill="none"/>' +
+      '<rect x="138" y="46" width="8" height="22" rx="1" fill="#9DB0BC"/>' +
+      '<circle cx="52" cy="78" r="5" fill="#E7EEF2" stroke="#5E7888" stroke-width="1"/><circle cx="96" cy="78" r="5" fill="#E7EEF2" stroke="#5E7888" stroke-width="1"/></svg>'
+  };
+
+  const EQ_SIZE = { feed: [120, 230], preheater: [170, 360], calciner: [70, 260], kiln1: [230, 84], kiln2: [230, 84], kiln3: [230, 84], cooler: [150, 84] };
+  const EQ_POS = { feed: [40, 170], preheater: [214, 40], calciner: [398, 70], kiln1: [500, 316], kiln2: [730, 316], kiln3: [960, 316], cooler: [1190, 316] };
+
+  function scopedSvg(id, prefix) {
+    return EQ_SVG[id]
+      .replace(/id="(\w+)"/g, 'id="' + prefix + '-' + id + '-$1"')
+      .replace(/url\(#(\w+)\)/g, 'url(#' + prefix + '-' + id + '-$1)');
+  }
+
+  /* ==========================================================================
+     4. Predictive Calculation Functions
+     ========================================================================== */
+  function fv(eq, scn, hz) { return !hz ? EQ[eq].cur : EQ[eq].f[scn][HZ.indexOf(hz)]; }
+  function ratioOf(eq, v) { const e = EQ[eq]; return Math.abs(v - e.ref) / e.tol; }
+  function sevOf(eq, v) { const r = ratioOf(eq, v); return r >= 1.3 ? 'critical' : (r >= 0.8 ? 'warning' : 'normal'); }
+  function sevAt(eq, scn, hz) { return sevOf(eq, fv(eq, scn, hz)); }
+  function nowSev(eq) { return sevOf(eq, EQ[eq].cur); }
+
+  function worst(list) {
+    let w = 'normal';
+    list.forEach(function (s) { if (RANK[s] > RANK[w]) w = s; });
+    return w;
+  }
+
+  function futureSummary(scn, hz) { return worst(EQ_ORDER.map(function (e) { return sevAt(e, scn, hz); })); }
+  function currentSummary() { return worst(EQ_ORDER.map(nowSev)); }
+  function value(id, v) { return v.toFixed(EQ[id].dp) + ' ' + EQ[id].unit; }
+  function fmtV(eq, v) { const e = EQ[eq]; return num(v, e.dp) + ' ' + e.unit; }
+  function bandStr(eq) { const e = EQ[eq]; return num(e.ref - e.tol, e.dp) + EN + num(e.ref + e.tol, e.dp) + ' ' + e.unit; }
+  function devStr(eq, v) { const e = EQ[eq]; return signed(v - e.ref, e.dp) + ' ' + e.unit; }
+
+  function crossTime(eq, scn, level) {
+    const e = EQ[eq];
+    const pts = [[0, e.cur]].concat(HZ.map(function (h, i) { return [h, e.f[scn][i]]; }));
+    if (ratioOf(eq, pts[0][1]) >= level) return 0;
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i];
+      if (ratioOf(eq, b[1]) >= level) {
+        const dir = b[1] >= e.ref ? 1 : -1;
+        const target = e.ref + dir * level * e.tol;
+        const denom = b[1] - a[1];
+        const t = denom === 0 ? b[0] : a[0] + ((target - a[1]) / denom) * (b[0] - a[0]);
+        return Math.round(t);
+      }
+    }
+    return null;
+  }
+
+  function rangeOf(t) { return [Math.round(t * 0.82), Math.round(t * 1.2)]; }
+
+  function riskWindow(eq, scn, hz) {
+    const tc = crossTime(eq, scn, 1.3);
+    const tw = crossTime(eq, scn, 0.8);
+    if (tc !== null) {
+      const r = rangeOf(tc);
+      return (tc <= hz ? 'Critical in ~' : 'Beyond +' + hz + ': critical ~') + tc + ' min (' + r[0] + EN + r[1] + ')';
+    }
+    if (tw !== null) {
+      const r = rangeOf(tw);
+      return (tw <= hz ? 'Warning band in ~' : 'Beyond +' + hz + ': warning ~') + tw + ' min (' + r[0] + EN + r[1] + ')';
+    }
+    return 'No threshold crossing forecast within 60 min';
+  }
+
+  function valAt(eq, scn, t) { return t === 0 ? EQ[eq].cur : EQ[eq].f[scn][HZ.indexOf(t)]; }
+
+  /* ==========================================================================
+     5. Scenarios, Decisions, Lab, Replay & Incident Datasets
+     ========================================================================== */
+  const FOCUS = { normal: 'kiln3', warning: 'kiln2', critical: 'kiln3' };
+  const NOWCAST = {
+    normal: { est: '1.6 %', pm: '±0.3', fc: '1.5' + EN + '1.9 %' },
+    warning: { est: '1.7 %', pm: '±0.3', fc: '1.7' + EN + '2.2 %' },
+    critical: { est: '1.3 %', pm: '±0.3', fc: '0.9' + EN + '1.3 %' }
+  };
+
+  const DECISIONS = {
+    'DEC-0412': { t: -35, time: '09:40', eq: 'feed', target: 'kiln3', title: 'Raw meal feed reduced', param: 'Raw meal feed rate 120 ' + ARR + ' 116 t/h', role: 'Kiln operator · Shift B', objective: 'Stabilise preheater draft while kiln inlet O₂ was trending low', win: [-20, 25], winLabel: '09:55' + EN + '10:40', status: 'Partially observed' },
+    'DEC-0415': { t: -15, time: '10:00', eq: 'kiln3', target: 'kiln3', title: 'Main burner fuel trim', param: 'Main burner fuel rate ' + MIN + '2 % (6.2 ' + ARR + ' 6.1 t/h)', role: 'Kiln operator · Shift B', objective: 'Lower specific thermal energy while burning-zone temperature was above 1,435 °C', win: [15, 45], winLabel: '10:30' + EN + '11:00', status: 'Effect still pending' },
+    'DEC-0416': { t: 0, time: '10:15', eq: 'calciner', target: 'kiln2', title: 'Tertiary air damper (proposed)', param: 'Tertiary air damper +3 % (not applied)', role: 'Kiln operator · Shift B', objective: 'Proposed discretionary adjustment to calciner combustion', win: [20, 55], winLabel: '10:35' + EN + '11:10', status: 'Proposed' },
+    'DEC-0419': { t: 0, time: '10:15', eq: 'kiln3', target: 'kiln3', title: 'PB-TH-03 Thermal Stabilization Review', param: 'Feed restoration + fuel trim (proposed)', role: 'Shift supervisor + Kiln operator', objective: 'Prevent predicted burning-zone critical deviation (~38 min)', win: [5, 40], winLabel: '10:20' + EN + '10:55', status: 'Pending approval' }
+  };
+
+  const NOTIF = {
+    lab: { sev: 'info', eq: 'Laboratory', id: 'LAB-0930', status: 'Observed', title: 'Laboratory result received', body: 'Clinker free lime 1.4 % for the 09:30 sample. Next result expected 11:15.', time: '10:05' },
+    warn: { sev: 'warning', eq: 'Transition Zone · kiln2', id: 'DEC-0415', status: 'Predicted warning (+60)', title: 'Predicted drift toward lower band limit', body: 'Material temperature estimate projected to reach the warning band in ~23 min. Monitoring recommended.', time: '10:15' },
+    crit: { sev: 'critical', eq: 'Burning Zone · kiln3', id: 'INC-0738', status: 'Predicted critical (+60)', title: 'Potential critical temperature deviation', body: 'Forecast crosses the configured critical threshold in ~38 min (31–46). Playbook PB-TH-03 selected.', time: '10:15' },
+    appr: { sev: 'info', eq: 'Workflow · PB-TH-03', id: 'DEC-0419', status: 'Approval requested', title: 'Operator authorization requested', body: 'Proposed physical intervention is awaiting engineering review and operator approval. No command has been sent.', time: '10:15' }
+  };
+  const NOTIF_SET = { normal: ['lab'], warning: ['warn', 'lab'], critical: ['crit', 'appr', 'lab'] };
+
+  const LAB = {
+    normal: {
+      focus: 'kiln3', rec: 'B',
+      recWhy: 'B is eligible for review: estimated energy use is lower while the free-lime estimate stays below the 2.0 % limit. Confidence is medium — verify against the 11:15 laboratory result before applying.',
+      S: {
+        A: { name: 'Baseline', desc: 'Maintain the current operating strategy.', traj: [1438, 1440, 1442, 1444, 1445], energy: '3.28' + EN + '3.34 GJ/t', fl: '1.3' + EN + '1.7 %', stab: 'High', risk: 'Normal', delay: '—', conf: 'Medium', safe: 'Eligible', safeOk: true },
+        B: { name: 'Energy Optimization', desc: 'Lower fuel input within quality and safety constraints.', traj: [1438, 1435, 1433, 1431, 1430], energy: '3.22' + EN + '3.30 GJ/t', fl: '1.5' + EN + '1.9 %', stab: 'Moderate', risk: 'Normal', delay: '30' + EN + '55 min', conf: 'Medium', safe: 'Eligible', safeOk: true },
+        C: { name: 'Quality & Stability', desc: 'Prioritise clinker quality consistency and stability.', traj: [1438, 1442, 1446, 1448, 1449], energy: '3.31' + EN + '3.38 GJ/t', fl: '1.1' + EN + '1.5 %', stab: 'High', risk: 'Normal', delay: '35' + EN + '55 min', conf: 'Medium', safe: 'Eligible', safeOk: true }
+      }
+    },
+    warning: {
+      focus: 'kiln2', rec: 'C',
+      recWhy: 'C is the only strategy that keeps the Transition Zone forecast inside its configured band at +60 min while DEC-0415 is still pending. Estimated energy use is slightly higher than baseline.',
+      S: {
+        A: { name: 'Baseline', desc: 'Maintain the current operating strategy.', traj: [1295, 1290, 1286, 1283, 1280], energy: '3.29' + EN + '3.35 GJ/t', fl: '1.6' + EN + '2.1 %', stab: 'Moderate', risk: 'Warning from ~23 min', delay: '30' + EN + '60 min', conf: 'Medium', safe: 'Eligible', safeOk: true },
+        B: { name: 'Energy Optimization', desc: 'Lower fuel input within quality and safety constraints.', traj: [1295, 1287, 1280, 1275, 1271], energy: '3.22' + EN + '3.29 GJ/t', fl: '1.9' + EN + '2.5 %', stab: 'Low', risk: 'Warning, near critical at +60', delay: '30' + EN + '60 min', conf: 'Low', safe: 'Insufficient confidence — Operator review required', safeOk: false },
+        C: { name: 'Quality & Stability', desc: 'Prioritise clinker quality consistency and stability.', traj: [1295, 1297, 1301, 1306, 1310], energy: '3.33' + EN + '3.40 GJ/t', fl: '1.3' + EN + '1.7 %', stab: 'High', risk: 'Normal by +45 min', delay: '35' + EN + '55 min', conf: 'Medium', safe: 'Eligible', safeOk: true }
+      }
+    },
+    critical: {
+      focus: 'kiln3', rec: 'C',
+      recWhy: 'C keeps the Burning Zone below the configured band limit across the horizon by restoring feed within the approved range. It matches playbook PB-TH-03 and still requires operator authorization.',
+      S: {
+        A: { name: 'Baseline', desc: 'Maintain the current operating strategy.', traj: [1438, 1461, 1485, 1493, 1495], energy: '3.27' + EN + '3.33 GJ/t', fl: '0.9' + EN + '1.3 %', stab: 'Low', risk: 'Critical in ~38 min', delay: '—', conf: 'Medium', safe: 'Constraint breach predicted', safeOk: false },
+        B: { name: 'Energy Optimization', desc: 'Lower fuel input within quality and safety constraints.', traj: [1438, 1455, 1470, 1476, 1478], energy: '3.18' + EN + '3.27 GJ/t', fl: '1.0' + EN + '1.5 %', stab: 'Moderate', risk: 'Warning at upper band', delay: '25' + EN + '45 min', conf: 'Low', safe: 'Insufficient confidence — Operator review required', safeOk: false },
+        C: { name: 'Quality & Stability', desc: 'Restore feed within approved range; stabilise thermal profile.', traj: [1438, 1452, 1462, 1460, 1455], energy: '3.27' + EN + '3.34 GJ/t', fl: '1.1' + EN + '1.5 %', stab: 'High', risk: 'Normal (peak +12 °C)', delay: '20' + EN + '40 min', conf: 'Medium', safe: 'Eligible · within approved limits', safeOk: true }
+      }
+    }
+  };
+
+  const REPLAY_EVENTS = {
+    common: [
+      [0, 'Forecast generated · horizon +60', 'predicted'],
+      [15, 'DEC-0415 effect window opens', 'pending'],
+      [25, 'DEC-0412 thermal effect window closes', 'pending'],
+      [30, 'Laboratory sample LAB-1045 taken', 'lab'],
+      [45, 'DEC-0415 effect window closes', 'pending'],
+      [60, 'Lab result due — outcome evaluation can begin', 'lab']
+    ],
+    normal: [],
+    warning: [
+      [0, 'Predictive warning · kiln2 · monitoring', 'warning'],
+      [23, 'kiln2 reaches warning band (predicted)', 'warning']
+    ],
+    critical: [
+      [0, 'INC-0738 created · PB-TH-03 selected · approval requested', 'critical'],
+      [23, 'kiln3 reaches warning band (predicted)', 'warning'],
+      [38, 'kiln3 crosses critical threshold (predicted)', 'critical']
+    ]
+  };
+
+  function replayEvents(scn) {
+    return REPLAY_EVENTS.common.concat(REPLAY_EVENTS[scn]).sort(function (a, b) { return a[0] - b[0]; });
+  }
+
+  function pendingAt(scn, t) {
+    const out = [];
+    out.push(['DEC-0412', 'Raw meal feed reduced (09:40)', t < 25 ? 'Thermal effect developing' : (t < 60 ? 'Awaiting laboratory verification' : 'Lab result due — evaluate')]);
+    out.push(['DEC-0415', 'Burner fuel trim (10:00)', t < 15 ? 'Effect not yet observable' : (t < 45 ? 'Effect developing' : (t < 60 ? 'Awaiting laboratory verification' : 'Lab result due — evaluate'))]);
+    if (scn === 'critical') out.push(['DEC-0419', 'PB-TH-03 review (10:15)', 'Pending approval · baseline assumes no action']);
+    return out;
+  }
+
+  const INCIDENTS = [
+    ['10:15:22', 'WORKFLOW', 'Notification dispatched to Kiln operator (Shift B)', 'kiln3', 'INC-0738', 'info'],
+    ['10:15:21', 'WORKFLOW', 'Approval requested from Shift supervisor', 'kiln3', 'DEC-0419', 'info'],
+    ['10:15:20', 'WORKFLOW', 'Diagnostic snapshot recorded · investigation INV-0738 opened', 'kiln3', 'INC-0738', 'info'],
+    ['10:15:16', 'DECISION', 'Playbook selected: PB-TH-03 Thermal Stabilization Review', 'kiln3', 'DEC-0419', 'critical'],
+    ['10:15:09', 'ANALYSIS', 'Contributing trends reviewed: temperature +14 °C / 30 min, draft ' + MIN + '4.1 mbar, feed 116 t/h', 'kiln3', 'INC-0738', 'info'],
+    ['10:15:02', 'PREDICTED', 'Critical risk identified · ~38 min (31–46)', 'kiln3', 'INC-0738', 'critical'],
+    ['10:15:00', 'PREDICTED', 'Forecast generated · horizon +60 · 7 equipment areas', 'all', 'FC-1015', 'info'],
+    ['10:06:12', 'OBSERVED', 'Unexpected trend observed · temperature slope +0.5 °C/min', 'kiln3', '—', 'warning'],
+    ['10:05:00', 'OBSERVED', 'Laboratory result received · free lime 1.4 % (09:30 sample)', 'lab', 'LAB-0930', 'info'],
+    ['10:00:00', 'DECISION', 'Operator decision recorded · burner fuel trim ' + MIN + '2 %', 'kiln3', 'DEC-0415', 'info'],
+    ['09:40:00', 'DECISION', 'Operator decision recorded · feed 120 ' + ARR + ' 116 t/h', 'feed', 'DEC-0412', 'info'],
+    ['09:12:00', 'OUTCOME', 'Outcome reviewed · DEC-0398 consistent with predicted range', 'kiln3', 'DEC-0398', 'info'],
+    ['08:55:00', 'OBSERVED', 'Later observation received · free lime 1.2 % (08:30 sample)', 'lab', 'LAB-0830', 'info']
+  ];
+
+  /* ==========================================================================
+     6. Application State & UI Component Builders
+     ========================================================================== */
+  let scenario = 'normal';
+  let horizon = 60;
+  let page = 'overview';
+  let selected = 'kiln3';
+  let strategy = 'B';
+  let passportId = 'DEC-0415';
+  let minute = 0;
+  let filters = ['All', 'All', 'All'];
+  let isZooming = false;
+  let animateEqEntry = false;
+
+  const logs = {};
+  const ack = {};
+  const review = {};
+  const choice = {};
+  const verified = {};
+  const chartRegistry = {};
+
+  function st() { return review[scenario] || 'Pending approval'; }
+
+  function note(type, msg, id, eq) {
+    if (!logs[scenario]) logs[scenario] = [];
+    logs[scenario].unshift(['10:15:59', type, msg, eq || 'kiln3', id, 'info']);
+  }
+
+  function specCard(numStr, title, rightHtml, bodyHtml, noPad) {
+    return '<section class="spec-card">' +
+      '<div class="spec-head">' +
+        '<div class="spec-title-wrap"><span class="sec-num">' + numStr + '</span><h2 class="spec-title">' + title + '</h2></div>' +
+        (rightHtml || '') +
+      '</div>' +
+      (noPad ? bodyHtml : '<div class="spec-body">' + bodyHtml + '</div>') +
+    '</section>';
+  }
+
+  function alertBanner(prefix, message, sev, rightHtml) {
+    return '<div class="alert-bar ' + (sev || '') + '">' +
+      '<div class="alert-bar-left">' +
+        '<span class="alert-ico" aria-hidden="true">!</span>' +
+        '<span><b>' + prefix + ':</b> ' + message + '</span>' +
+      '</div>' +
+      (rightHtml || '') +
+    '</div>';
+  }
+
+  function goBtn(p, id, variant, customLabel) {
+    return '<button type="button" class="btn ' + (variant || 'secondary') + '" data-go="' + p + '" data-id="' + (id || '') + '">' + (customLabel || NAMES[p] || p) + '</button>';
+  }
+
+  function actionBtn(text, act, val, variant, disabled) {
+    return '<button type="button" class="btn ' + (variant || 'secondary') + '" data-action="' + act + '" data-val="' + (val !== undefined ? val : '') + '"' + (disabled ? ' disabled' : '') + '>' + text + '</button>';
+  }
+
+  function badge(s, customText) {
+    return '<span class="tag ' + s + '">' + (customText || label(s)) + '</span>';
+  }
+
+  function facts(rows) {
+    return '<dl class="facts">' + rows.map(function (r) {
+      return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>';
+    }).join('') + '</dl>';
+  }
+
+  function stat(k, v) { return '<div><small>' + k + '</small><b>' + v + '</b></div>'; }
+  function row(title, sub, act) { return '<div class="listing"><div><b>' + title + '</b><small>' + sub + '</small></div>' + (act || '') + '</div>'; }
+
+  function segControl(items, active, dataAttr, captionFn) {
+    return '<div class="seg-pill" role="group">' +
+      items.map(function (item) {
+        return '<button type="button" aria-pressed="' + String(item === active) + '" ' + dataAttr + '="' + item + '">' + captionFn(item) + '</button>';
+      }).join('') +
+    '</div>';
+  }
+
+  /* ==========================================================================
+     7. Smooth Cubic Bézier Interactive Chart Engine (with Uncertainty Band)
+     ========================================================================== */
+  function smoothPath(pts) {
+    if (!pts || pts.length === 0) return '';
+    if (pts.length === 1) return 'M' + pts[0][0].toFixed(1) + ',' + pts[0][1].toFixed(1);
+    if (pts.length === 2) {
+      const mx = (pts[0][0] + pts[1][0]) / 2;
+      return 'M' + pts[0][0].toFixed(1) + ',' + pts[0][1].toFixed(1) +
+        ' C' + mx.toFixed(1) + ',' + pts[0][1].toFixed(1) +
+        ' ' + mx.toFixed(1) + ',' + pts[1][1].toFixed(1) +
+        ' ' + pts[1][0].toFixed(1) + ',' + pts[1][1].toFixed(1);
+    }
+    let d = 'M' + pts[0][0].toFixed(1) + ',' + pts[0][1].toFixed(1);
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i - 1] || pts[i];
+      const p1 = pts[i];
+      const p2 = pts[i + 1];
+      const p3 = pts[i + 2] || p2;
+      const cp1x = p1[0] + (p2[0] - p0[0]) / 6;
+      const cp1y = p1[1] + (p2[1] - p0[1]) / 6;
+      const cp2x = p2[0] - (p3[0] - p1[0]) / 6;
+      const cp2y = p2[1] - (p3[1] - p1[1]) / 6;
+      d += ' C' + cp1x.toFixed(1) + ',' + cp1y.toFixed(1) +
+        ' ' + cp2x.toFixed(1) + ',' + cp2y.toFixed(1) +
+        ' ' + p2[0].toFixed(1) + ',' + p2[1].toFixed(1);
+    }
+    return d;
+  }
+
+  function renderSmoothChart(cfg) {
+    const W = 580, H = 220;
+    const padL = 48, padR = 18, padT = 18, padB = 34;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    const allVals = [];
+    cfg.series.forEach(function (s) { s.values.forEach(function (v) { allVals.push(v); }); });
+    if (cfg.uncertainty) {
+      cfg.uncertainty.upper.forEach(function (v) { allVals.push(v); });
+      cfg.uncertainty.lower.forEach(function (v) { allVals.push(v); });
+    }
+
+    let lo = Math.min.apply(null, allVals);
+    let hi = Math.max.apply(null, allVals);
+    const span = (hi - lo) || Math.max(Math.abs(hi) * 0.05, 4);
+    lo -= span * 0.22;
+    hi += span * 0.22;
+
+    const n = cfg.ticks.length;
+    const xAt = function (i) { return padL + (n > 1 ? (plotW * i) / (n - 1) : plotW / 2); };
+    const yAt = function (v) { return padT + plotH - ((v - lo) / (hi - lo)) * plotH; };
+
+    const patId = 'hatch-' + cfg.id;
+    const accent = cfg.accent || '#0062D1';
+    const rawIdx = typeof cfg.activeIdx === 'number' ? cfg.activeIdx : (n - 1);
+    const activeIdx = Math.max(0, Math.min(n - 1, rawIdx));
+
+    let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + cfg.ariaLabel + '">';
+    svg += '<defs><pattern id="' + patId + '" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
+      '<line x1="0" y1="0" x2="0" y2="7" stroke="#141414" stroke-opacity="0.09" stroke-width="1"/></pattern></defs>';
+
+    (cfg.hatchedZones || []).forEach(function (z) {
+      const rx = padL + plotW * z[0];
+      const rw = plotW * (z[1] - z[0]);
+      svg += '<rect x="' + rx.toFixed(1) + '" y="' + padT + '" width="' + rw.toFixed(1) + '" height="' + plotH + '" rx="4" fill="url(#' + patId + ')"/>';
+    });
+
+    for (let i = 0; i <= 4; i++) {
+      const v = lo + ((hi - lo) * i) / 4;
+      const yy = yAt(v);
+      svg += '<line x1="' + padL + '" y1="' + yy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + yy.toFixed(1) + '" stroke="#DFDDD6" stroke-dasharray="4 4" stroke-width="1"/>';
+      svg += '<text x="' + (padL - 8) + '" y="' + (yy + 4).toFixed(1) + '" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555550">' + Math.round(v) + '</text>';
+    }
+
+    if (cfg.uncertainty) {
+      const upPts = cfg.uncertainty.upper.map(function (v, i) { return xAt(i).toFixed(1) + ',' + yAt(v).toFixed(1); });
+      const loPts = cfg.uncertainty.lower.map(function (v, i) { return xAt(i).toFixed(1) + ',' + yAt(v).toFixed(1); }).reverse();
+      svg += '<polygon points="' + upPts.concat(loPts).join(' ') + '" fill="' + accent + '" fill-opacity="0.14"/>';
+    }
+
+    cfg.series.slice().reverse().forEach(function (s) {
+      const pts = s.values.map(function (v, i) { return [xAt(i), yAt(v)]; });
+      svg += '<path d="' + smoothPath(pts) + '" fill="none" stroke="' + s.color + '" stroke-width="' + (s.width || 2.6) + '" stroke-linecap="round" stroke-linejoin="round"' + (s.dash ? ' stroke-dasharray="' + s.dash + '"' : '') + '/>';
+    });
+
+    const ax = xAt(activeIdx);
+    const ay = yAt(cfg.series[0].values[activeIdx]);
+    svg += '<line class="mc-vline" x1="' + ax.toFixed(1) + '" y1="' + (padT + 2) + '" x2="' + ax.toFixed(1) + '" y2="' + (padT + plotH) + '" stroke="#141414" stroke-width="1.5"/>';
+    svg += '<circle class="mc-vdot" cx="' + ax.toFixed(1) + '" cy="' + ay.toFixed(1) + '" r="5" fill="' + accent + '" stroke="#141414" stroke-width="2"/>';
+
+    cfg.ticks.forEach(function (t, i) {
+      svg += '<text x="' + xAt(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#555550">' + t + '</text>';
+    });
+    svg += '</svg>';
+
+    const xPct = (ax / W) * 100;
+    const tipLeft = xPct > 52 ? Math.max(4, xPct - 40) : Math.min(55, xPct + 3.5);
+    const meta = cfg.calloutMeta[activeIdx] || { title: '', sub: '' };
+
+    chartRegistry[cfg.id] = {
+      W: W,
+      n: n,
+      xs: cfg.ticks.map(function (_, i) { return xAt(i); }),
+      ys: cfg.series[0].values.map(function (v) { return yAt(v); }),
+      calloutMeta: cfg.calloutMeta
+    };
+
+    return '<div class="chart-wrap" data-chart-id="' + cfg.id + '">' +
+      svg +
+      '<div class="chart-tip" style="left:' + tipLeft.toFixed(1) + '%">' +
+        '<div class="chart-tip-val">' + meta.title + '</div>' +
+        '<div class="chart-tip-sub">' + meta.sub + '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function bindSmoothCharts() {
+    document.querySelectorAll('.chart-wrap[data-chart-id]').forEach(function (wrap) {
+      const id = wrap.getAttribute('data-chart-id');
+      const data = chartRegistry[id];
+      if (!data) return;
+
+      const svg = wrap.querySelector('svg');
+      const vline = wrap.querySelector('.mc-vline');
+      const vdot = wrap.querySelector('.mc-vdot');
+      const tip = wrap.querySelector('.chart-tip');
+      const cVal = wrap.querySelector('.chart-tip-val');
+      const cSub = wrap.querySelector('.chart-tip-sub');
+
+      function updateToIdx(idx) {
+        const i = Math.max(0, Math.min(data.n - 1, idx));
+        const ax = data.xs[i], ay = data.ys[i];
+        vline.setAttribute('x1', ax.toFixed(1));
+        vline.setAttribute('x2', ax.toFixed(1));
+        vdot.setAttribute('cx', ax.toFixed(1));
+        vdot.setAttribute('cy', ay.toFixed(1));
+
+        const xPct = (ax / data.W) * 100;
+        const tipLeft = xPct > 52 ? Math.max(4, xPct - 40) : Math.min(55, xPct + 3.5);
+        tip.style.left = tipLeft.toFixed(1) + '%';
+
+        const m = data.calloutMeta[i];
+        if (m) {
+          cVal.textContent = m.title;
+          cSub.textContent = m.sub;
+        }
+      }
+
+      function handlePointer(ev) {
+        const rect = svg.getBoundingClientRect();
+        if (!rect.width) return;
+        const relX = ((ev.clientX - rect.left) / rect.width) * data.W;
+        let best = 0, bestDist = Infinity;
+        for (let i = 0; i < data.n; i++) {
+          const d = Math.abs(relX - data.xs[i]);
+          if (d < bestDist) { bestDist = d; best = i; }
+        }
+        updateToIdx(best);
+      }
+
+      wrap.onpointermove = handlePointer;
+      wrap.onpointerdown = handlePointer;
+    });
+  }
+
+  /* ==========================================================================
+     8. Overview Interactive Production Line & 420ms Zoom-In Animation
+     ========================================================================== */
+  function zoomToEquipment(id) {
+    if (isZooming) return;
+    const svgEl = $('line');
+    const diagEl = svgEl ? svgEl.closest('.diagram') : null;
+    if (!svgEl || !diagEl) {
+      visit('equipment', id, true);
+      return;
+    }
+
+    isZooming = true;
+    const tip = $('tip');
+    if (tip) tip.hidden = true;
+
+    const pos = EQ_POS[id];
+    const sz = EQ_SIZE[id];
+    const cx = ((pos[0] + sz[0] / 2) / 1376) * 100;
+    const cy = ((1.25 * pos[1] + (sz[1] * 1.25) / 2) / 565) * 100;
+
+    diagEl.classList.add('is-zooming');
+    svgEl.style.transformOrigin = cx.toFixed(2) + '% ' + cy.toFixed(2) + '%';
+
+    requestAnimationFrame(function () {
+      svgEl.classList.add('zooming-in');
+    });
+
+    setTimeout(function () {
+      isZooming = false;
+      visit('equipment', id, true);
+    }, 420);
+  }
+
+  function drawLine() {
+    const lineEl = $('line');
+    if (!lineEl) return;
+
+    let svg = '<g transform="scale(1 1.25)" fill="none" stroke="#8C8B84" stroke-width="2.2"><path d="M143 176V44H226V66H236"/><rect x="318" y="330" width="186" height="28" rx="3" fill="#F4F3EF"/><path d="M1338 372h23l-5 -5m5 5l-5 5"/></g>';
+
+    EQ_ORDER.forEach(function (id) {
+      const pos = EQ_POS[id], sz = EQ_SIZE[id], e = EQ[id];
+      const state = sevAt(id, scenario, horizon), now = nowSev(id);
+      const art = scopedSvg(id, 'line');
+      const left = id === 'calciner' ? 394 : pos[0];
+      const hitW = id === 'calciner' ? 100 : sz[0];
+      const flagged = state === 'normal'
+        ? ''
+        : '<rect x="' + left + '" y="' + (1.25 * pos[1]) + '" width="' + hitW + '" height="' + (sz[1] * 1.25) + '" rx="8" fill="' + COLOR[state] + '" fill-opacity=".14" stroke="' + COLOR[state] + '" stroke-width="2.2"/>';
+
+      svg += '<g class="machine" data-id="' + id + '" tabindex="0" role="button" aria-label="' + e.label + ', ' + label(state) + ' forecast. Open details">' +
+        '<g transform="translate(' + pos[0] + ' ' + (1.25 * pos[1]) + ') scale(1 1.25)">' + art + '</g>' +
+        flagged +
+        '<rect class="hit" x="' + left + '" y="' + (1.25 * pos[1]) + '" width="' + hitW + '" height="' + (sz[1] * 1.25) + '" rx="8"/>' +
+        '<text class="name" x="' + left + '" y="524">' + e.label + '</text>' +
+        '<text class="badge" x="' + left + '" y="545" fill="' + COLOR[now] + '">' + SYMBOL[now] + ' NOW <tspan dx="6" fill="' + COLOR[state] + '">' + SYMBOL[state] + ' +' + horizon + 'm</tspan></text>' +
+        '</g>';
+    });
+
+    lineEl.innerHTML = svg;
+
+    lineEl.querySelectorAll('.machine').forEach(function (node) {
+      const id = node.getAttribute('data-id');
+      const e = EQ[id];
+      const state = sevAt(id, scenario, horizon);
+
+      function peek(x, y) {
+        const t = $('tip');
+        if (!t) return;
+        t.innerHTML = '<b>' + e.label + '</b>' +
+          '<div>NOW: ' + value(id, e.cur) + '</div>' +
+          '<div>IDEAL: ' + value(id, e.ref) + ' (' + bandStr(id) + ')</div>' +
+          '<div>+' + horizon + 'm: ' + value(id, fv(id, scenario, horizon)) + ' · <span class="sev-' + state + '">' + label(state) + '</span></div>' +
+          '<div>' + riskWindow(id, scenario, horizon) + '</div>';
+        t.hidden = false;
+        t.style.left = Math.max(8, Math.min(window.innerWidth - t.offsetWidth - 10, x + 14)) + 'px';
+        t.style.top = (y + t.offsetHeight + 22 < window.innerHeight ? y + 14 : Math.max(8, y - t.offsetHeight - 14)) + 'px';
+      }
+
+      node.onpointermove = function (ev) { if (ev.pointerType !== 'touch') peek(ev.clientX, ev.clientY); };
+      node.onfocus = function () { const r = node.getBoundingClientRect(); peek(r.left, r.bottom); };
+      node.onblur = function () { if ($('tip')) $('tip').hidden = true; };
+      node.onpointerleave = function () { if ($('tip')) $('tip').hidden = true; };
+      node.onclick = function () { zoomToEquipment(id); };
+      node.onkeydown = function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') {
+          ev.preventDefault();
+          zoomToEquipment(id);
+        }
+      };
+    });
+
+    const alerts = EQ_ORDER.filter(function (id) { return sevAt(id, scenario, horizon) !== 'normal'; });
+    const sumEl = $('summary');
+    if (sumEl) {
+      sumEl.textContent = (alerts.length
+        ? 'FORECAST AT +' + horizon + ' MIN · ' + alerts.map(function (id) {
+            return EQ[id].label.toUpperCase() + ' (' + SEV_LABEL[sevAt(id, scenario, horizon)].toUpperCase() + ')';
+          }).join(' / ')
+        : 'ALL SEVEN STAGES FORECAST NORMAL AT +' + horizon + ' MIN.') + ' — CLICK ANY STAGE TO ZOOM IN.';
+    }
+  }
+
+  /* ==========================================================================
+     9. Equipment Details — 2-Column Architectural Spec-Sheet (42% / 58%)
+     ========================================================================== */
+  function plotComparison(id, scn) {
+    const e = EQ[id];
+    const hist = e.hist[scn];
+    const ticks = ['09:15', '09:30', '09:45', '10:00', 'NOW 10:15'];
+    const idealLine = ticks.map(function () { return e.ref; });
+
+    const calloutMeta = hist.map(function (v, i) {
+      return {
+        title: fmtV(id, v),
+        sub: ticks[i] + ' · Ideal ' + fmtV(id, e.ref) + ' (' + devStr(id, v) + ')'
+      };
+    });
+
+    return renderSmoothChart({
+      id: 'cmp-' + id + '-' + scn,
+      ariaLabel: 'Ideal vs Real comparison in ' + e.unit,
+      ticks: ticks,
+      accent: '#0062D1',
+      activeIdx: ticks.length - 1,
+      hatchedZones: [[0, 0.28], [0.68, 0.96]],
+      series: [
+        { name: 'Observed (Real)', values: hist, color: '#0062D1', width: 2.8 },
+        { name: 'Ideal Target', values: idealLine, color: '#141414', width: 1.8, dash: '5 4' }
+      ],
+      calloutMeta: calloutMeta
+    });
+  }
+
+  function plotForecast(id, scn, hz) {
+    const e = EQ[id];
+    const ticks = ['NOW 10:15', '10:30', '10:45', '11:00', '11:15'];
+    const fcAll = [e.cur].concat(e.f[scn]);
+    const idealLine = ticks.map(function () { return e.ref; });
+    const uAll = [0].concat(e.u);
+    const upper = fcAll.map(function (v, i) { return v + uAll[i]; });
+    const lower = fcAll.map(function (v, i) { return v - uAll[i]; });
+
+    const activeIdx = HZ.indexOf(hz) + 1;
+    const s = sevAt(id, scn, hz);
+    const accent = s === 'critical' ? '#E6242F' : (s === 'warning' ? '#D99B00' : '#0062D1');
+
+    const calloutMeta = fcAll.map(function (v, i) {
+      return {
+        title: fmtV(id, v),
+        sub: i === 0
+          ? 'NOW 10:15 · ' + devStr(id, v) + ' vs ideal'
+          : ticks[i] + ' (+' + HZ[i - 1] + 'm) · ' + PM + e.u[i - 1] + ' ' + e.unit
+      };
+    });
+
+    return renderSmoothChart({
+      id: 'fc-' + id + '-' + scn + '-' + hz,
+      ariaLabel: 'Predictive trajectory in ' + e.unit,
+      ticks: ticks,
+      accent: accent,
+      activeIdx: activeIdx,
+      hatchedZones: [[0.24, 0.96]],
+      uncertainty: { upper: upper, lower: lower },
+      series: [
+        { name: 'Predicted Trajectory', values: fcAll, color: accent, width: 2.8 },
+        { name: 'Ideal Target', values: idealLine, color: '#141414', width: 1.8, dash: '5 4' }
+      ],
+      calloutMeta: calloutMeta
+    });
+  }
+
+  function whyReasons(id, scn, hz) {
+    const e = EQ[id];
+    const v = fv(id, scn, hz);
+    const s = sevOf(id, v);
+    const tc = crossTime(id, scn, 1.3);
+    const tw = crossTime(id, scn, 0.8);
+    const side = v >= e.ref ? 'upper' : 'lower';
+
+    let b1;
+    if (s === 'critical' || tc !== null) {
+      const t = tc !== null ? tc : hz, r = rangeOf(t);
+      b1 = { sev: 'critical', text: 'Forecast trajectory crosses the critical threshold in ~' + t + ' min (' + r[0] + EN + r[1] + ' min) on the ' + side + ' limit.' };
+    } else if (s === 'warning' || tw !== null) {
+      const t = tw !== null ? tw : hz, r = rangeOf(t);
+      b1 = { sev: 'warning', text: 'Forecast approaches the ' + side + ' band limit within ~' + t + ' min (' + r[0] + EN + r[1] + ' min).' };
+    } else {
+      b1 = { sev: 'normal', text: 'Forecast trajectory stays inside the configured band (' + bandStr(id) + ') at every horizon.' };
+    }
+
+    let b2;
+    if (scn === 'critical' && id === 'kiln3') {
+      b2 = { sev: 'critical', text: 'Correlated drift across reduced feed (116 t/h), preheater draft (' + MIN + '4.1 mbar), and rising thermal slope (+0.5 °C/min).' };
+    } else if (scn === 'warning' && id === 'kiln2') {
+      b2 = { sev: 'warning', text: 'Correlated cooling drift following the 10:00 fuel trim (DEC-0415) overlapping the earlier feed reduction (DEC-0412).' };
+    } else if (s !== 'normal') {
+      b2 = { sev: s, text: 'Mild cross-signal drift detected across upstream feed stability, gas draft, and stage temperature.' };
+    } else {
+      b2 = { sev: 'normal', text: 'No correlated deviation across draft, feed, and temperature signals.' };
+    }
+
+    const b3 = { sev: 'normal', text: 'Data quality: all inputs fresh (≤ 5 s), no missing values, model within its validated envelope.' };
+    return [b1, b2, b3];
+  }
+
+  function equipment() {
+    const id = selected;
+    const e = EQ[id];
+    const v = fv(id, scenario, horizon);
+    const s = sevAt(id, scenario, horizon);
+    const curSev = nowSev(id);
+    const count = HZ.indexOf(horizon) + 1;
+    const fcColor = s === 'critical' ? '#E6242F' : (s === 'warning' ? '#D99B00' : '#0062D1');
+
+    // Top Sub-header: Back to Line + Title + ID + DEMO Tag + 7 Equipment Switcher Pills
+    const subHead = '<div class="eq-subhead">' +
+      '<div class="eq-subhead-top">' +
+        '<div class="eq-title-group">' +
+          '<button type="button" class="btn secondary" data-go="overview">← Back to Line</button>' +
+          '<h2>' + e.name + '</h2>' +
+          '<span class="tag">' + id + '</span>' +
+        '</div>' +
+        '<span class="tag">DEMO · SIMULATED DATA</span>' +
+      '</div>' +
+      '<div class="eq-pills" role="tablist" aria-label="Switch equipment stage">' +
+        EQ_ORDER.map(function (eqId) {
+          const eqSev = sevAt(eqId, scenario, horizon);
+          const isAct = eqId === id;
+          return '<button type="button" role="tab" aria-selected="' + isAct + '" class="eq-pill' + (isAct ? ' is-active' : '') + '" data-eq="' + eqId + '">' +
+            '<span style="color:' + (isAct && eqSev === 'normal' ? '#FFFFFF' : COLOR[eqSev]) + '">' + SYMBOL[eqSev] + '</span>' +
+            '<span>' + eqId + '</span>' +
+          '</button>';
+        }).join('') +
+      '</div>' +
+    '</div>';
+
+    // [01] Equipment View
+    const card01 = specCard(
+      '01', 'EQUIPMENT VIEW',
+      '<span class="tag">' + e.tag + '</span>',
+      '<div class="eq-canvas">' +
+        scopedSvg(id, 'eq') +
+        '<div class="eq-dual-pill">' +
+          '<span style="color:' + COLOR[curSev] + '">' + SYMBOL[curSev] + ' NOW</span>' +
+          '<span class="eq-dual-sep" aria-hidden="true"></span>' +
+          '<span style="color:' + COLOR[s] + '">' + SYMBOL[s] + ' +' + horizon + 'm ' + SEV_LABEL[s].toUpperCase() + '</span>' +
+        '</div>' +
+      '</div>',
+      true
+    );
+
+    // [02] Current vs Ideal (3-Part Spec Grid)
+    const card02 = specCard(
+      '02', 'CURRENT VS IDEAL',
+      badge(curSev),
+      '<div class="kpi-trio">' +
+        '<div class="kpi-cell">' +
+          '<div class="kpi-kicker"><span>NOW</span><span class="tag">' + e.tag + '</span></div>' +
+          '<div class="kpi-val">' + fmtV(id, e.cur) + '</div>' +
+          '<div class="kpi-sub">10:15 · measured<br>Delta ' + devStr(id, e.cur) + '</div>' +
+        '</div>' +
+        '<div class="kpi-cell">' +
+          '<div class="kpi-kicker"><span>IDEAL BAND</span></div>' +
+          '<div class="kpi-val">' + num(e.ref - e.tol, e.dp) + EN + num(e.ref + e.tol, e.dp) + '</div>' +
+          '<div class="kpi-sub">Ref ' + fmtV(id, e.ref) + '<br>Tol ' + PM + num(e.tol, e.dp) + ' ' + e.unit + '</div>' +
+        '</div>' +
+        '<div class="kpi-cell">' +
+          '<div class="kpi-kicker"><span>FORECAST</span><span>+' + horizon + 'm</span></div>' +
+          '<div class="kpi-val sev-' + s + '">' + fmtV(id, v) + '</div>' +
+          '<div class="kpi-sub">' + devStr(id, v) + ' vs ref<br>' + PM + e.u[count - 1] + ' ' + e.unit + ' unc.</div>' +
+        '</div>' +
+      '</div>',
+      true
+    );
+
+    // [03] Process Context Table
+    const card03 = specCard(
+      '03', 'PROCESS CONTEXT',
+      '<small class="mono">' + e.ctx.length + ' SIGNALS</small>',
+      '<table class="ctx-table"><tbody>' +
+        e.ctx.map(function (r) {
+          return '<tr><td>' + r[0] + '</td><td class="ctx-val">' + r[1] + '</td><td class="ctx-tag"><span class="tag">' + r[2] + '</span></td></tr>';
+        }).join('') +
+      '</tbody></table>'
+    );
+
+    // [04] Ideal vs Real Smooth Chart
+    const card04 = specCard(
+      '04', 'IDEAL VS REAL',
+      '<span class="tag">' + e.mshort + '</span>',
+      '<p class="muted" style="margin-bottom:10px">' + e.mtype + ' · 09:15 ' + ARR + ' NOW 10:15</p>' +
+      plotComparison(id, scenario) +
+      '<div class="chart-legend">' +
+        '<span class="legend-item"><i class="legend-line" style="background:#0062D1"></i> OBSERVED (REAL)</span>' +
+        '<span class="legend-item"><i class="legend-line" style="background:#141414"></i> IDEAL TARGET (' + fmtV(id, e.ref) + ')</span>' +
+      '</div>'
+    );
+
+    // [05] Predictive Trajectory + Segmented Horizon Control + ALERT Banner
+    const hzPill = segControl(HZ, horizon, 'data-hz', function (h) { return '+' + h + 'm'; });
+    const card05 = specCard(
+      '05', 'PREDICTIVE TRAJECTORY',
+      hzPill,
+      plotForecast(id, scenario, horizon) +
+      '<div class="chart-legend" style="margin-bottom:14px">' +
+        '<span class="legend-item"><i class="legend-line" style="background:' + fcColor + '"></i> FORECAST</span>' +
+        '<span class="legend-item"><i class="legend-line" style="background:' + fcColor + ';opacity:0.28;height:8px"></i> UNCERTAINTY (' + PM + e.u[count - 1] + ' ' + e.unit + ')</span>' +
+        '<span class="legend-item"><i class="legend-line" style="background:#141414"></i> IDEAL (' + fmtV(id, e.ref) + ')</span>' +
+      '</div>' +
+      alertBanner('TIME-TO-RISK', riskWindow(id, scenario, horizon), s === 'normal' ? '' : s, '<span class="tag">ADVISORY ONLY</span>')
+    );
+
+    // [06] Why is the system predicting this?
+    const reasons = whyReasons(id, scenario, horizon);
+    const card06 = specCard(
+      '06', 'WHY IS THE SYSTEM PREDICTING THIS?',
+      '<small class="mono">Predictive Engine · data quality OK</small>',
+      '<ul class="reason-list">' +
+        reasons.map(function (r) {
+          return '<li class="reason-item"><span class="reason-dot ' + r.sev + '"></span><span>' + r.text + '</span></li>';
+        }).join('') +
+      '</ul>'
+    );
+
+    // [07] Related Decisions & Workflows (Strict 1 Primary + 1 Secondary Button Rule)
+    const relIds = (e.rel || []).slice();
+    if (id === 'kiln3' && scenario === 'critical' && relIds.indexOf('DEC-0419') === -1) {
+      relIds.unshift('DEC-0419');
+    }
+
+    const relListHtml = relIds.length
+      ? '<div class="rel-list">' + relIds.map(function (decId) {
+          const d = DECISIONS[decId];
+          if (!d) return '';
+          const statusText = decId === 'DEC-0419'
+            ? st()
+            : (verified[scenario] && decId === 'DEC-0415' ? 'Outcome reviewed' : d.status);
+          const statusCls = decId === 'DEC-0419'
+            ? (st() === 'Pending approval' ? 'critical' : 'normal')
+            : (d.status === 'Effect still pending' ? 'warning' : '');
+          const targetPage = decId === 'DEC-0419' ? 'workflow' : 'passport';
+          return '<button type="button" class="rel-row" data-go="' + targetPage + '" data-id="' + decId + '">' +
+            '<div>' +
+              '<div class="rel-meta">' + decId + ' · ' + d.time + '</div>' +
+              '<div class="rel-title">' + d.title + '</div>' +
+              '<div class="rel-sub">' + d.param + '</div>' +
+            '</div>' +
+            '<span class="tag ' + statusCls + '">' + statusText + '</span>' +
+          '</button>';
+        }).join('') + '</div>'
+      : '<div class="rel-empty">No active decisions or workflows linked to ' + id + '.</div>';
+
+    const primaryAction = (scenario === 'critical' && id === 'kiln3')
+      ? goBtn('workflow', '', 'danger', 'Open Workflow PB-TH-03')
+      : goBtn('lab', '', 'primary', 'Open Scenario Lab');
+
+    const card07 = specCard(
+      '07', 'RELATED DECISIONS & WORKFLOWS',
+      '<span class="tag">' + relIds.length + ' LINKED</span>',
+      relListHtml +
+      '<div class="actions">' +
+        primaryAction +
+        goBtn('radar', '', 'secondary', 'Pending Decision Radar') +
+      '</div>'
+    );
+
+    return subHead +
+      '<div class="eq-grid">' +
+        '<div class="stack">' + card01 + card02 + card03 + '</div>' +
+        '<div class="stack">' + card04 + card05 + card06 + card07 + '</div>' +
+      '</div>';
+  }
+
+  /* ==========================================================================
+     10. All Other Platform Views (Overview, Decisions, Radar, Lab, Gate, etc.)
+     ========================================================================== */
+  function overview() {
+    const n = NOWCAST[scenario];
+    const underReview = (scenario === 'critical' && st() === 'Pending approval' ? 1 : 0) + (choice[scenario] ? 1 : 0);
+    const hzPill = segControl(HZ, horizon, 'data-hz', function (h) { return '+' + h + 'm'; });
+
+    return '<div class="row" style="margin-bottom:18px">' +
+        '<div class="signals">' +
+          '<span>NOW ' + badge(currentSummary()) + '</span>' +
+          '<span>+' + horizon + ' MIN ' + badge(futureSummary(scenario, horizon)) + '</span>' +
+          '<span>UNDER REVIEW <span class="tag solid">' + underReview + '</span></span>' +
+        '</div>' +
+        '<div class="actions">' +
+          goBtn('lab', '', 'primary', 'Scenario Lab') +
+          goBtn('radar', '', 'secondary', 'Pending Decision Radar') +
+        '</div>' +
+      '</div>' +
+      specCard(
+        '01', 'PRODUCTION LINE · DRY PROCESS',
+        hzPill,
+        '<div class="diagram"><svg id="line" viewBox="0 0 1376 565" aria-label="Interactive production line"></svg></div>' +
+        '<div class="diagram-foot" id="summary"></div>',
+        true
+      ) +
+      '<div class="cols below">' +
+        specCard('02', 'UNFOLDING ADJUSTMENT', '<span class="tag warning">PENDING</span>',
+          row('10:00 · Main burner fuel trim', 'Estimated effect window 10:30–11:00. Laboratory evidence is due at 11:15.', goBtn('passport', 'DEC-0415', 'secondary', 'Decision Passport'))
+        ) +
+        specCard('03', 'CLINKER FREE LIME', '<span class="tag">LAB + SOFT SENSOR</span>',
+          '<div class="four">' + stat('09:30 lab sample', '1.4 %') + stat('Soft sensor · now', n.est + ' ' + n.pm) + stat('11:15 forecast', n.fc) + '</div>'
+        ) +
+      '</div>';
+  }
+
+  function decisions() {
+    return '<div class="cols">' +
+      specCard('01', 'DECISION WORKSPACE', '',
+        row('Pending effects', 'Two prior adjustments still await quality feedback.', goBtn('radar', '', 'secondary')) +
+        row('Compare possible futures', 'Review energy, clinker quality and risk before submitting a strategy.', goBtn('lab', '', 'primary')) +
+        row('Time Travel Replay', 'Follow the next hour of the simulation.', goBtn('replay', '', 'secondary'))
+      ) +
+      specCard('02', 'REVIEW QUEUE', '',
+        (scenario === 'critical'
+          ? row('PB-TH-03 · Thermal Stabilization Review', st(), goBtn('workflow', '', 'danger', 'Open Workflow'))
+          : row(scenario === 'warning' ? 'Transition zone monitoring' : 'No critical reviews', scenario === 'warning' ? 'Forecast drift is being tracked.' : 'The simulation is within its configured bands.')) +
+        (choice[scenario] ? row(choice[scenario].name, choice[scenario].status, goBtn('gate', '', 'secondary')) : '') +
+        row('DEC-0415 · Main burner fuel trim', 'Outcome verification', goBtn('passport', 'DEC-0415', 'secondary'))
+      ) +
+    '</div>';
+  }
+
+  function radar() {
+    return '<div class="cols">' +
+      specCard('01', 'DECISION EFFECT WINDOWS', '<span class="tag">SIM 10:15</span>',
+        '<p class="muted">The dashed marker is 10:15. Shaded intervals show when each adjustment may become observable.</p>' +
+        ['DEC-0412', 'DEC-0415', 'DEC-0416'].map(function (id) {
+          const d = DECISIONS[id];
+          const leftPct = ((d.win[0] + 60) / 120) * 100;
+          const widthPct = ((d.win[1] - d.win[0]) / 120) * 100;
+          return row(d.title, d.time + ' · ' + d.status, goBtn('passport', id, 'secondary', 'Passport')) +
+            '<div class="band"><i style="left:' + leftPct + '%;width:' + widthPct + '%"></i></div>' +
+            '<small class="mono">' + d.winLabel + '</small>';
+        }).join('')
+      ) +
+      specCard('02', 'PENDING-EFFECT INSIGHT', '',
+        '<p>The 10:00 fuel trim overlaps the earlier feed adjustment. The latest laboratory sample was collected before either change.</p>' +
+        facts([
+          ['Next sample', '10:45'],
+          ['Result expected', '11:15'],
+          ['Evidence missing', 'Clinker free lime · LAB-1045']
+        ]) +
+        '<div class="actions">' +
+          goBtn('lab', '', 'primary', 'Scenario Lab') +
+          goBtn('replay', '', 'secondary', 'Time Travel Replay') +
+        '</div>'
+      ) +
+    '</div>';
+  }
+
+  function lab() {
+    const l = LAB[scenario];
+    const s = l.S[strategy];
+    const ticks = ['NOW 10:15', '10:30', '10:45', '11:00', '11:15'];
+
+    const allSeries = [
+      { key: 'C', name: 'Quality & Stability (C)', values: l.S.C.traj, color: '#0062D1', width: strategy === 'C' ? 2.9 : 2.0 },
+      { key: 'B', name: 'Energy Optimization (B)', values: l.S.B.traj, color: '#D99B00', width: strategy === 'B' ? 2.9 : 2.0 },
+      { key: 'A', name: 'Baseline (A)', values: l.S.A.traj, color: '#141414', width: strategy === 'A' ? 2.6 : 1.8, dash: '5 4' }
+    ];
+
+    const primarySeries = allSeries.find(function (x) { return x.key === strategy; }) || allSeries[0];
+    const orderedSeries = [primarySeries].concat(allSeries.filter(function (x) { return x !== primarySeries; }));
+
+    const calloutMeta = primarySeries.values.map(function (v, i) {
+      return {
+        title: num(v, 0) + ' °C',
+        sub: ticks[i] + ' · ' + s.name + ' (Strategy ' + strategy + ')'
+      };
+    });
+
+    const labChart = renderSmoothChart({
+      id: 'lab-' + scenario + '-' + strategy,
+      ariaLabel: 'Expected thermal trajectories in °C',
+      ticks: ticks,
+      accent: primarySeries.color,
+      activeIdx: ticks.length - 1,
+      hatchedZones: [[0.22, 0.96]],
+      series: orderedSeries,
+      calloutMeta: calloutMeta
+    });
+
+    return '<div class="three">' +
+      Object.entries(l.S).map(function (entry, idx) {
+        const k = entry[0], v = entry[1];
+        const isSel = strategy === k;
+        return '<div class="choice-card ' + (isSel ? 'selected' : '') + '">' +
+          specCard('0' + (idx + 1), 'STRATEGY ' + k + ' · ' + v.name,
+            isSel ? '<span class="tag blue">SELECTED</span>' : '',
+            '<p class="muted">' + v.desc + '</p>' +
+            facts([
+              ['Specific energy', v.energy],
+              ['Free lime', v.fl],
+              ['Stability', v.stab],
+              ['Forecast risk', v.risk],
+              ['Effect window', v.delay],
+              ['Confidence', v.conf]
+            ]) +
+            '<div class="actions"><button type="button" class="btn ' + (isSel ? 'dark' : 'secondary') + '" data-strat="' + k + '">' + (isSel ? 'Selected' : 'Inspect Strategy') + '</button></div>'
+          ) +
+        '</div>';
+      }).join('') +
+    '</div>' +
+    '<div class="cols below">' +
+      specCard('04', 'EXPECTED THERMAL TRAJECTORIES', '',
+        labChart +
+        '<div class="chart-legend">' +
+          '<span class="legend-item"><i class="legend-line" style="background:#0062D1"></i> QUALITY &amp; STABILITY (C)</span>' +
+          '<span class="legend-item"><i class="legend-line" style="background:#D99B00"></i> ENERGY OPTIMIZATION (B)</span>' +
+          '<span class="legend-item"><i class="legend-line" style="background:#141414"></i> BASELINE (A)</span>' +
+        '</div>'
+      ) +
+      specCard('05', 'STRATEGY REVIEW', '',
+        '<p>' + l.recWhy + '</p>' +
+        facts([
+          ['Selected', s.name],
+          ['Constraint check', s.safe]
+        ]) +
+        '<div class="actions">' + goBtn('gate', '', 'primary', 'Proceed to Safety Review') + '</div>'
+      ) +
+    '</div>';
+  }
+
+  function submitStrategy() {
+    const s = LAB[scenario].S[strategy];
+    if (!s.safeOk || (choice[scenario] && choice[scenario].key === strategy)) return;
+    choice[scenario] = { key: strategy, name: s.name, status: 'Submitted for engineering review' };
+    note('WORKFLOW', s.name + ' submitted for review', 'SIM-' + strategy, LAB[scenario].focus);
+    render();
+  }
+
+  function gate() {
+    const s = LAB[scenario].S[strategy];
+    const submitted = Boolean(choice[scenario] && choice[scenario].key === strategy);
+    return '<div class="cols">' +
+      specCard('01', 'SAFETY & CONFIDENCE GATE', badge(s.safeOk ? 'normal' : 'warning', s.safeOk ? 'ELIGIBLE' : 'REVIEW REQUIRED'),
+        '<h3 style="text-transform:uppercase;margin-bottom:8px">' + s.name + '</h3>' +
+        facts([
+          ['Operating envelope', s.safe],
+          ['Data freshness', 'Demo snapshot · 10:15'],
+          ['Model validity', 'Illustrative scenario only'],
+          ['Forecast confidence', s.conf],
+          ['Quality estimate', s.fl],
+          ['Pending effects', 'DEC-0412 and DEC-0415 overlap'],
+          ['Responsible reviewer', 'Shift supervisor']
+        ])
+      ) +
+      specCard('02', 'AUTHORIZATION', '',
+        alertBanner('ADVISORY', 'Engineering must review assumptions and the operator must authorize any physical plant intervention.', '') +
+        '<div class="actions" style="margin-top:16px">' +
+          actionBtn(submitted ? 'Submitted for review' : 'Submit for Safety Review', 'submit-strategy', '', 'primary', !s.safeOk || submitted) +
+          goBtn('lab', '', 'secondary', 'Back to Scenario Lab') +
+        '</div>'
+      ) +
+    '</div>';
+  }
+
+  function decide(status) {
+    if (scenario !== 'critical' || st() !== 'Pending approval') return;
+    review[scenario] = status;
+    note('DECISION', status + ' · simulated response review', 'DEC-0419');
+    render();
+  }
+
+  function workflow() {
+    const pending = st() === 'Pending approval';
+    return '<div class="cols">' +
+      specCard('01', 'PB-TH-03 · THERMAL STABILIZATION REVIEW', badge('critical', 'CRITICAL FORECAST'),
+        alertBanner('ALERT', riskWindow('kiln3', 'critical', 60) + ' · Burning Zone', 'critical') +
+        facts([
+          ['Trigger', 'Simulated critical thermal deviation'],
+          ['Evidence', value('kiln3', EQ.kiln3.cur) + ' now · ' + value('kiln3', fv('kiln3', 'critical', 60)) + ' at +60'],
+          ['Contributing signals', 'Temperature rising, reduced feed and gas draft trend'],
+          ['Investigation', 'Review the thermal trend and overlapping adjustments'],
+          ['Effect window', DECISIONS['DEC-0419'].winLabel],
+          ['Required approvals', 'Process engineer and shift supervisor']
+        ]) +
+        '<div class="actions">' + goBtn('equipment', 'kiln3', 'secondary', 'Inspect Burning Zone') + '</div>'
+      ) +
+      specCard('02', 'RESPONSE TIMELINE', '<span class="tag">' + st() + '</span>',
+        row('Predict · Detect · Analyze', 'Thermal trajectory crosses the configured example threshold.') +
+        row('Select response · Orchestrate', 'Diagnostic snapshot recorded. Monitoring prioritized. Supervisor notified and investigation opened.') +
+        row('Approve', st()) +
+        row('Verify', 'Await later process observations and laboratory evidence.') +
+        '<p class="muted" style="margin-top:12px">Software coordination only. Physical changes require approved plant procedures.</p>' +
+        '<div class="actions">' +
+          (pending
+            ? actionBtn('Approve Review', 'decide', 'Approved for engineering follow-up', 'danger', false) +
+              actionBtn('Reject', 'decide', 'Rejected', 'secondary', false) +
+              actionBtn('Investigate', 'decide', 'Investigation requested', 'secondary', false)
+            : '') +
+          goBtn('passport', 'DEC-0419', 'secondary', 'Decision Passport') +
+        '</div>'
+      ) +
+    '</div>';
+  }
+
+  function verify() {
+    if (verified[scenario]) return;
+    verified[scenario] = true;
+    note('OUTCOME', 'Simulated 11:15 laboratory result reviewed', 'DEC-0415', 'lab');
+    render();
+  }
+
+  function passport() {
+    const d = DECISIONS[passportId] || DECISIONS['DEC-0415'];
+    const done = Boolean(verified[scenario] && passportId === 'DEC-0415');
+    const obs = { normal: 1.7, warning: 1.9, critical: 1.2 }[scenario];
+    const range = NOWCAST[scenario].fc.match(/[0-9.]+/g).map(Number);
+    const mid = (range[0] + range[1]) / 2;
+
+    const verifyRows = [
+      ['Earlier prediction · free lime', NOWCAST[scenario].fc],
+      ['Laboratory sample', 'LAB-1045 · 10:45'],
+      ['Reporting time', '11:15'],
+      ['Later simulated observation', done ? obs + ' %' : 'Awaiting result']
+    ];
+    if (done) {
+      verifyRows.push(['Observed − forecast midpoint', (obs - mid).toFixed(2) + ' pp']);
+      verifyRows.push(['Range check', obs >= range[0] && obs <= range[1] ? 'Within forecast range' : 'Outside forecast range']);
+    }
+
+    return '<div class="cols">' +
+      specCard('01', d.title, '<span class="tag">' + passportId + ' · ' + d.time + '</span>',
+        facts([
+          ['Decision owner', d.role],
+          ['Operating intention', d.objective],
+          ['Recorded change', d.param],
+          ['Expected effect', d.winLabel],
+          ['Lifecycle', done ? 'Outcome reviewed' : (passportId === 'DEC-0419' ? st() : d.status)],
+          ['Related equipment', EQ[d.eq].label]
+        ]) +
+        '<div class="actions">' + goBtn('radar', '', 'secondary', 'Pending Decision Radar') + '</div>'
+      ) +
+      specCard('02', 'OUTCOME VERIFICATION', '',
+        (passportId === 'DEC-0415'
+          ? facts(verifyRows) + '<div class="actions">' + actionBtn(done ? 'Result Reviewed' : 'Replay Later Lab Result', 'verify', '', 'primary', done) + '</div>'
+          : '<p>Verification requires later process observations and laboratory evidence after the effect window.</p>') +
+        '<p class="muted" style="margin-top:14px">Overlapping adjustments limit how much of the outcome can be attributed to this decision.</p>'
+      ) +
+    '</div>';
+  }
+
+  function replay() {
+    const id = FOCUS[scenario];
+    const v = valAt(id, scenario, minute);
+    const events = replayEvents(scenario).filter(function (e) { return e[0] <= minute; });
+    const stepPill = segControl([0].concat(HZ), minute, 'data-minute', function (t) { return '+' + t + 'm'; });
+
+    return '<div class="cols">' +
+      specCard('01', 'REPLAY CLOCK', '<span class="tag solid">' + time(minute) + '</span>',
+        '<label for="scrub" class="mono" style="font-size:11.5px;font-weight:700">MINUTES AFTER 10:15 · +' + minute + ' MIN</label>' +
+        '<input id="scrub" type="range" min="0" max="60" step="15" value="' + minute + '" style="margin:14px 0 18px">' +
+        '<div style="margin-bottom:16px">' + stepPill + '</div>' +
+        facts([
+          ['Projected ' + EQ[id].label, value(id, v)],
+          ['Projected state', label(sevOf(id, v))],
+          ['Workflow', scenario === 'critical' ? st() : 'Monitoring'],
+          ['Verification', minute === 60 ? 'Lab result available for review' : 'Awaiting 11:15 result']
+        ]) +
+        '<div class="actions">' + goBtn('passport', 'DEC-0415', 'secondary', 'Decision Passport') + '</div>'
+      ) +
+      specCard('02', 'EVENTS THROUGH ' + time(minute), '',
+        events.map(function (e) { return row(time(e[0]), e[1]); }).join('') +
+        pendingAt(scenario, minute).filter(function (e) { return e[0] !== 'DEC-0419'; }).map(function (e) { return row(e[1], e[2]); }).join('')
+      ) +
+    '</div>';
+  }
+
+  function historyView() {
+    const extra = logs[scenario] || [];
+    const base = INCIDENTS.filter(function (r) {
+      return scenario === 'critical' || (!/WORKFLOW|ANALYSIS/.test(r[1]) && !/critical|Playbook|Unexpected trend/i.test(r[2]));
+    });
+    const rows = extra.concat(base);
+    if (scenario === 'warning') {
+      rows.splice(extra.length, 0, ['10:15:02', 'PREDICTED', NOTIF.warn.body, 'kiln2', 'DEC-0415', 'warning']);
+    }
+
+    const cols = [5, 3, 1];
+    const filterLabels = ['Severity', 'Equipment', 'Event Status'];
+    const filteredRows = rows.filter(function (r) {
+      return filters.every(function (f, i) { return f === 'All' || r[cols[i]] === f; });
+    });
+
+    return specCard('01', 'CHRONOLOGICAL EVENT LOG', '<span class="tag">' + filteredRows.length + ' RECORDS</span>',
+      '<div class="filters">' +
+        filterLabels.map(function (k, i) {
+          const opts = ['All'].concat(Array.from(new Set(rows.map(function (r) { return r[cols[i]]; }))));
+          return '<label>' + k + '<select class="spec-select" data-filter="' + i + '">' +
+            opts.map(function (o) {
+              return '<option value="' + o + '"' + (o === filters[i] ? ' selected' : '') + '>' + o + '</option>';
+            }).join('') +
+          '</select></label>';
+        }).join('') +
+      '</div>' +
+      '<div class="scroller"><table class="log-table"><thead><tr><th>Time</th><th>Type</th><th>Event</th><th>Equipment</th><th>Record</th></tr></thead><tbody>' +
+      filteredRows.map(function (r) {
+        const ts = (r[1] === 'OUTCOME' && r[4] === 'DEC-0415') ? '11:15:00' : r[0];
+        const rec = DECISIONS[r[4]] ? goBtn('passport', r[4], 'secondary', r[4]) : '<span class="mono">' + r[4] + '</span>';
+        return '<tr><td class="mono">' + ts + '</td><td><span class="tag">' + r[1] + '</span></td><td>' + r[2] + '</td><td class="mono">' + r[3] + '</td><td>' + rec + '</td></tr>';
+      }).join('') +
+      '</tbody></table></div>'
+    );
+  }
+
+  /* ==========================================================================
+     11. Notifications Drawer, Scenario Switcher & Main Render Loop
+     ========================================================================== */
+  function setScenario(k) {
+    scenario = k;
+    strategy = LAB[k].rec;
+    minute = 0;
+    filters = ['All', 'All', 'All'];
+    if (page === 'equipment') selected = FOCUS[k];
+    if (page === 'workflow' && k !== 'critical') page = 'decisions';
+    if (page === 'passport' && passportId === 'DEC-0419' && k !== 'critical') passportId = 'DEC-0415';
+  }
+
+  function messages() {
+    const box = $('messages');
+    if (!box) return;
+    box.innerHTML = NOTIF_SET[scenario].map(function (k, idx) {
+      const n = NOTIF[k];
+      const isAck = Boolean(ack[scenario + k]);
+      const navBtn = k === 'appr'
+        ? goBtn('workflow', '', 'danger', 'Open Workflow')
+        : (k === 'lab' ? goBtn('passport', 'DEC-0415', 'primary', 'Open Passport') : goBtn('equipment', k === 'warn' ? 'kiln2' : 'kiln3', 'primary', 'Inspect Stage'));
+      return specCard('0' + (idx + 1), n.title, '<span class="tag">' + n.time + '</span>',
+        '<p class="muted" style="margin-bottom:12px">' + n.body + '</p>' +
+        '<div class="actions">' +
+          navBtn +
+          actionBtn(isAck ? 'Acknowledged' : 'Acknowledge', 'ack', k, 'secondary', isAck) +
+        '</div>'
+      );
+    }).join('');
+  }
+
+  function acknowledge(k) {
+    if (ack[scenario + k]) return;
+    ack[scenario + k] = true;
+    note('WORKFLOW', 'Acknowledged · ' + NOTIF[k].title, NOTIF[k].id, k === 'warn' ? 'kiln2' : (k === 'lab' ? 'lab' : 'kiln3'));
+    render();
+  }
+
+  function visit(p, id, fromZoom) {
+    page = p;
+    if (p === 'equipment' && id) selected = id;
+    if (p === 'passport' && id) passportId = id;
+    animateEqEntry = Boolean(p === 'equipment' && fromZoom);
+    const drawer = $('drawer');
+    if (drawer && drawer.open) drawer.close();
+    const tip = $('tip');
+    if (tip) tip.hidden = true;
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function render() {
+    try {
+      const displayTitle = page === 'equipment' ? EQ[selected].name : NAMES[page];
+      $('title').textContent = displayTitle;
+      $('crumb').textContent = 'SCAEK / GICA · LINE 01 · ' + (page === 'equipment' ? 'EQUIPMENT / ' + selected.toUpperCase() : page.toUpperCase());
+      document.title = displayTitle + ' · KILN-SHADOW';
+
+      const section = ['overview', 'equipment', 'history'].indexOf(page) !== -1 ? page : 'decisions';
+      $('nav').innerHTML = NAV_ITEMS.map(function (item) {
+        return '<button type="button" data-go="' + item.key + '" class="nav-tab' + (section === item.key ? ' active' : '') + '">' +
+          item.label +
+        '</button>';
+      }).join('');
+
+      // Scenario Segmented Pill Control ('09 CONTROLS')
+      $('scenarios').innerHTML = SCN.map(function (k) {
+        return '<button type="button" aria-pressed="' + String(k === scenario) + '" data-scn="' + k + '">' + SCN_SHORT[k] + '</button>';
+      }).join('');
+
+      const unread = NOTIF_SET[scenario].filter(function (k) { return !ack[scenario + k]; }).length;
+      const countEl = $('count');
+      countEl.textContent = String(unread);
+      countEl.classList.toggle('has-unread', unread > 0);
+
+      const pages = {
+        overview: overview,
+        equipment: equipment,
+        decisions: decisions,
+        history: historyView,
+        radar: radar,
+        lab: lab,
+        gate: gate,
+        workflow: workflow,
+        passport: passport,
+        replay: replay
+      };
+
+      const ws = $('workspace');
+      ws.classList.remove('eq-enter');
+      ws.innerHTML = pages[page]();
+
+      if (animateEqEntry) {
+        void ws.offsetWidth;
+        ws.classList.add('eq-enter');
+        animateEqEntry = false;
+      }
+
+      if (page === 'overview') drawLine();
+      bindSmoothCharts();
+
+      const drawer = $('drawer');
+      if (drawer && drawer.open) messages();
+    } catch (err) {
+      console.error('KILN-SHADOW render error:', err);
+    }
+  }
+
+  /* ==========================================================================
+     12. Clean Delegated Event Listeners (Zero Inline JS Handlers)
+     ========================================================================== */
+  document.addEventListener('click', function (ev) {
+    const scnTarget = ev.target.closest('[data-scn]');
+    if (scnTarget) {
+      setScenario(scnTarget.getAttribute('data-scn'));
+      render();
+      return;
+    }
+
+    const eqTarget = ev.target.closest('[data-eq]');
+    if (eqTarget) {
+      selected = eqTarget.getAttribute('data-eq');
+      page = 'equipment';
+      render();
+      return;
+    }
+
+    const hzTarget = ev.target.closest('[data-hz]');
+    if (hzTarget) {
+      horizon = Number(hzTarget.getAttribute('data-hz'));
+      render();
+      return;
+    }
+
+    const minTarget = ev.target.closest('[data-minute]');
+    if (minTarget) {
+      minute = Number(minTarget.getAttribute('data-minute'));
+      render();
+      return;
+    }
+
+    const stratTarget = ev.target.closest('[data-strat]');
+    if (stratTarget) {
+      strategy = stratTarget.getAttribute('data-strat');
+      render();
+      return;
+    }
+
+    const navTarget = ev.target.closest('[data-go]');
+    if (navTarget) {
+      visit(navTarget.getAttribute('data-go'), navTarget.getAttribute('data-id') || '');
+      return;
+    }
+
+    const actTarget = ev.target.closest('[data-action]');
+    if (!actTarget || actTarget.disabled) return;
+    const act = actTarget.getAttribute('data-action');
+    const val = actTarget.getAttribute('data-val') || '';
+
+    if (act === 'close-drawer') {
+      const d = $('drawer');
+      if (d && d.open) d.close();
+    } else if (act === 'submit-strategy') {
+      submitStrategy();
+    } else if (act === 'decide') {
+      decide(val);
+    } else if (act === 'verify') {
+      verify();
+    } else if (act === 'ack') {
+      acknowledge(val);
+    }
+  });
+
+  document.addEventListener('change', function (ev) {
+    const t = ev.target;
+    if (!t) return;
+    if (t.id === 'scrub') {
+      minute = Number(t.value);
+      render();
+      const s = $('scrub');
+      if (s) s.focus();
+      return;
+    }
+    if (t.hasAttribute('data-filter')) {
+      const idx = Number(t.getAttribute('data-filter'));
+      filters[idx] = t.value;
+      render();
+    }
+  });
+
+  $('bell').addEventListener('click', function () {
+    messages();
+    const drawer = $('drawer');
+    if (drawer) drawer.showModal();
+  });
+
+  // Boot application
+  render();
+})();
+</script>
+</body>
+</html>
